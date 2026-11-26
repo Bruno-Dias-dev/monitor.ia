@@ -1,0 +1,600 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Ranking Mensal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet"  href="../css/dashboard.css">
+</head>
+
+<body>
+<div class="d-flex">
+
+  <!-- Sidebar -->
+  <nav class="sidebar text-dark p-3" style="width: 250px">
+
+    <img class="mb-4" src="../assets/img/Monitor.ia.svg" width="180px">
+
+    <ul class="nav nav-pills flex-column">
+
+      <li class="nav-item mb-2">
+        <a class="nav-link text-dark" href="dashboard.html">
+          Dashboard
+        </a>
+      </li>
+
+      <li class="nav-item mb-2">
+        <a class="nav-link text-dark actived" href="contemplados.html">
+          Contemplados
+        </a>
+      </li>
+
+      <li class="nav-item mb-2">
+        <a class="nav-link text-dark" href="chat.html">
+          Chat
+        </a>
+      </li>
+
+      <li class="nav-item mb-2">
+        <a class="nav-link text-dark" href="analises.html">
+          Análises
+        </a>
+      </li>
+
+    </ul>
+
+  </nav>
+
+  <!-- Conteúdo -->
+  <main class="flex-grow-1">
+
+    <div class="container py-4">
+
+          <div class="container">
+
+          <div class="">
+            <h1>Métricas mensais</h1>
+            <p>Visão geral dos contemplados</p>
+          </div>
+
+        <section class="section1 search-section">
+          <form id="filtroAvMensal" class="filter-form">
+            <div class="boxMensal d-flex flex-column">
+                <div class="">
+                    <label for="dataFinal">Mês</label>
+                    <input 
+                        id="mesConsuta" 
+                        name="mesConsulta"
+                        type="month"
+                        required
+                        >
+                </div>
+                <div class="">
+                    <button type="submit" id="botaoPesquisar2" class="btn btn-primary">Pesquisar</button>
+                </div>
+            </div>
+        </form>
+          <p id="mensagem" class="message" role="status" aria-live="polite"></p>
+        </section>
+
+ <div class="section">
+          <div class="metrics-grid2">
+            <div class="metric-box">
+              <h2 id="Total1" style="margin-bottom:20px;color:#F05A28;">
+                Ranking da semana
+              </h3>
+              <div class="metric-row">
+                <span id="nomePrimeiro"></span>
+                <strong id="pontuacao1"></strong>
+              </div>
+              <div class="metric-row">
+                <span id="nomeSegundo"></span>
+                <strong id="pontuacao2"> </strong>
+              </div>
+              <div class="metric-row">
+                <span id="nomeTerceiro"></span>
+                <strong id="pontuacao3"></strong>
+              </div>
+              <div class="metric-row">
+                <span id="nomeQuarto"></span>
+                <strong id="pontuacao4"></strong>
+              </div>
+              <div class="metric-row">
+                <span id="nomeQuinto"></span>
+                <strong id="pontuacao5"></strong>
+              </div>
+              <div class="metric-row">
+                <span id="nomeSexto"></span>
+                <strong id="pontuacao6"></strong>
+              </div>
+            </div>
+          <!--
+            <div class="metric-box">
+   
+            </div> --> 
+          </div>
+        </div>
+          
+
+        <div class="section">
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <h2 id="nomeC1" style="margin-bottom:20px;color:#F05A28;">
+                Bárbara Silva
+              </h3>
+              <div class="metric-row">
+                <span>Saudação</span>
+                <strong id="mediaSaudacao"></strong>
+              </div>
+              <div class="metric-row">
+                <span>Clareza</span>
+                <strong id="mediaClareza"> </strong>
+              </div>
+              <div class="metric-row">
+                <span>Conhecimento</span>
+                <strong id="mediaConhecimento"></strong>
+              </div>
+              <div class="metric-row">
+                <span>Resolução</span>
+                <strong id="mediaResolucao"></strong>
+              </div>
+              <div class="metric-row">
+                <span>Empatia</span>
+                <strong id="media_empatia"></strong>
+              </div>
+              <div class="metric-row">
+                <span  class="fs-4 fw-bold">Total</span>
+                <strong class="total" id="totalBarbara"></strong>
+              </div>
+            </div>
+
+            <div class="metric-box">
+              <div class="progress-box">
+                <div class="progress-title">Saudação</div>
+                <div class="progress-bg">
+                  <div class="progress-bar" id="barraSaudacao"></div>
+                </div>
+              </div>
+
+              <div class="progress-box">
+                <div class="progress-title">Clareza</div>
+                <div class="progress-bg">
+                  <div class="progress-bar" id="barraClareza"></div>
+                </div>
+              </div>
+
+              <div class="progress-box">
+                <div class="progress-title">Conhecimento</div>
+                <div class="progress-bg">
+                  <div class="progress-bar" id="barraConhecimento"></div>
+                </div>
+              </div>
+
+              <div class="progress-box">
+                <div class="progress-title">Resolução</div>
+                <div class="progress-bg">
+                  <div class="progress-bar" id="barraResolucao"></div>
+                </div>
+              </div>
+
+              <div class="progress-box">
+                <div class="progress-title">Empatia</div>
+                <div class="progress-bg">
+                  <div class="progress-bar" id="barraEmpatia"></div>
+                </div>
+              </div>
+                            <div class="progress-box">
+                <div class="progress-title">Total</div>
+                <div class="progress-bg">
+                  <div class="progress-bar" id="barraTotal"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <h2 id="nomeC1" style="margin-bottom:20px;color:#F05A28;">
+                Valdeilson Neves
+              </h3>
+              <div class="metric-row">
+                <span>Saudação</span>
+                <strong id="mediaSaudacao2"></strong>
+              </div>
+              <div class="metric-row">
+                <span>Clareza</span>
+                <strong id="mediaClareza2"> </strong>
+              </div>
+              <div class="metric-row">
+                <span>Conhecimento</span>
+                <strong id="mediaConhecimento2"></strong>
+              </div>
+              <div class="metric-row">
+                <span>Resolução</span>
+                <strong id="mediaResolucao2"></strong>
+              </div>
+              <div class="metric-row">
+                <span>Empatia</span>
+                <strong id="media_empatia2"></strong>
+              </div>
+              <div class="metric-row">
+                <span  class="fs-4 fw-bold">Total</span>
+                <strong class="total" id="totalValdeilson"></strong>
+              </div>
+            </div>
+
+            <div class="metric-box">
+              <div class="progress-box">
+                <div class="progress-title">Saudação</div>
+                <div class="progress-bg">
+                  <div class="progress-bar" id="barraSaudacao2"></div>
+                </div>
+              </div>
+
+              <div class="progress-box">
+                <div class="progress-title">Clareza</div>
+                <div class="progress-bg">
+                  <div class="progress-bar" id="barraClareza2"></div>
+                </div>
+              </div>
+
+              <div class="progress-box">
+                <div class="progress-title">Conhecimento</div>
+                <div class="progress-bg">
+                  <div class="progress-bar" id="barraConhecimento2"></div>
+                </div>
+              </div>
+
+              <div class="progress-box">
+                <div class="progress-title">Resolução</div>
+                <div class="progress-bg">
+                  <div class="progress-bar" id="barraResolucao2"></div>
+                </div>
+              </div>
+
+              <div class="progress-box">
+                <div class="progress-title">Empatia</div>
+                <div class="progress-bg">
+                  <div class="progress-bar" id="barraEmpatia2"></div>
+                </div>
+              </div>
+                            <div class="progress-box">
+                <div class="progress-title">Total</div>
+                <div class="progress-bg">
+                  <div class="progress-bar" id="barraTotal2"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="section">
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <h2 id="nomeC1" style="margin-bottom:20px;color:#F05A28;">
+                Jéssica Freitas
+              </h3>
+              <div class="metric-row">
+                <span>Saudação</span>
+                <strong id="mediaSaudacao3"></strong>
+              </div>
+              <div class="metric-row">
+                <span>Clareza</span>
+                <strong id="mediaClareza3"> </strong>
+              </div>
+              <div class="metric-row">
+                <span>Conhecimento</span>
+                <strong id="mediaConhecimento3"></strong>
+              </div>
+              <div class="metric-row">
+                <span>Resolução</span>
+                <strong id="mediaResolucao3"></strong>
+              </div>
+              <div class="metric-row">
+                <span>Empatia</span>
+                <strong id="media_empatia3"></strong>
+              </div>
+              <div class="metric-row">
+                <span  class="fs-4 fw-bold">Total</span>
+                <strong class="total" id="totalJessica"></strong>
+              </div>
+            </div>
+
+            <div class="metric-box">
+              <div class="progress-box">
+                <div class="progress-title">Saudação</div>
+                <div class="progress-bg">
+                  <div class="progress-bar" id="barraSaudacao3"></div>
+                </div>
+              </div>
+
+              <div class="progress-box">
+                <div class="progress-title">Clareza</div>
+                <div class="progress-bg">
+                  <div class="progress-bar" id="barraClareza3"></div>
+                </div>
+              </div>
+
+              <div class="progress-box">
+                <div class="progress-title">Conhecimento</div>
+                <div class="progress-bg">
+                  <div class="progress-bar" id="barraConhecimento3"></div>
+                </div>
+              </div>
+
+              <div class="progress-box">
+                <div class="progress-title">Resolução</div>
+                <div class="progress-bg">
+                  <div class="progress-bar" id="barraResolucao3"></div>
+                </div>
+              </div>
+
+              <div class="progress-box">
+                <div class="progress-title">Empatia</div>
+                <div class="progress-bg">
+                  <div class="progress-bar" id="barraEmpatia3"></div>
+                </div>
+              </div>
+              
+              <div class="progress-box">
+                <div class="progress-title">Total</div>
+                <div class="progress-bg">
+                  <div class="progress-bar" id="barraTotal3"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div> 
+        
+        <div class="section">
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <h2 id="nomeC1" style="margin-bottom:20px;color:#F05A28;">
+                Matheus Lima
+              </h3>
+              <div class="metric-row">
+                <span>Saudação</span>
+                <strong id="mediaSaudacao4"></strong>
+              </div>
+              <div class="metric-row">
+                <span>Clareza</span>
+                <strong id="mediaClareza4"> </strong>
+              </div>
+              <div class="metric-row">
+                <span>Conhecimento</span>
+                <strong id="mediaConhecimento4"></strong>
+              </div>
+              <div class="metric-row">
+                <span>Resolução</span>
+                <strong id="mediaResolucao4"></strong>
+              </div>
+              <div class="metric-row">
+                <span>Empatia</span>
+                <strong id="mediaEmpatia4"></strong>
+              </div>
+              <div class="metric-row">
+                <span  class="fs-4 fw-bold">Total</span>
+                <strong class="total" id="totalMatheus"></strong>
+              </div>
+            </div>
+
+            <div class="metric-box">
+              <div class="progress-box">
+                <div class="progress-title">Saudação</div>
+                <div class="progress-bg">
+                  <div class="progress-bar" id="barraSaudacao4"></div>
+                </div>
+              </div>
+
+              <div class="progress-box">
+                <div class="progress-title">Clareza</div>
+                <div class="progress-bg">
+                  <div class="progress-bar" id="barraClareza4"></div>
+                </div>
+              </div>
+
+              <div class="progress-box">
+                <div class="progress-title">Conhecimento</div>
+                <div class="progress-bg">
+                  <div class="progress-bar" id="barraConhecimento4"></div>
+                </div>
+              </div>
+
+              <div class="progress-box">
+                <div class="progress-title">Resolução</div>
+                <div class="progress-bg">
+                  <div class="progress-bar" id="barraResolucao4"></div>
+                </div>
+              </div>
+
+              <div class="progress-box">
+                <div class="progress-title">Empatia</div>
+                <div class="progress-bg">
+                  <div class="progress-bar" id="barraEmpatia4"></div>
+                </div>
+              </div>
+              
+              <div class="progress-box">
+                <div class="progress-title">Total</div>
+                <div class="progress-bg">
+                  <div class="progress-bar" id="barraTotal4"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div> 
+
+        <div class="section">
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <h2 id="nomeC1" style="margin-bottom:20px;color:#F05A28;">
+                Bruna Quaresma
+              </h3>
+              <div class="metric-row">
+                <span>Saudação</span>
+                <strong id="mediaSaudacao5"></strong>
+              </div>
+              <div class="metric-row">
+                <span>Clareza</span>
+                <strong id="mediaClareza5"> </strong>
+              </div>
+              <div class="metric-row">
+                <span>Conhecimento</span>
+                <strong id="mediaConhecimento5"></strong>
+              </div>
+              <div class="metric-row">
+                <span>Resolução</span>
+                <strong id="mediaResolucao5"></strong>
+              </div>
+              <div class="metric-row">
+                <span>Empatia</span>
+                <strong id="mediaEmpatia5"></strong>
+              </div>
+              <div class="metric-row">
+                <span  class="fs-4 fw-bold">Total</span>
+                <strong class="total" id="totalBruna"></strong>
+              </div>
+            </div>
+
+            <div class="metric-box">
+              <div class="progress-box">
+                <div class="progress-title">Saudação</div>
+                <div class="progress-bg">
+                  <div class="progress-bar" id="barraSaudacao5"></div>
+                </div>
+              </div>
+
+              <div class="progress-box">
+                <div class="progress-title">Clareza</div>
+                <div class="progress-bg">
+                  <div class="progress-bar" id="barraClareza5"></div>
+                </div>
+              </div>
+
+              <div class="progress-box">
+                <div class="progress-title">Conhecimento</div>
+                <div class="progress-bg">
+                  <div class="progress-bar" id="barraConhecimento5"></div>
+                </div>
+              </div>
+
+              <div class="progress-box">
+                <div class="progress-title">Resolução</div>
+                <div class="progress-bg">
+                  <div class="progress-bar" id="barraResolucao5"></div>
+                </div>
+              </div>
+
+              <div class="progress-box">
+                <div class="progress-title">Empatia</div>
+                <div class="progress-bg">
+                  <div class="progress-bar" id="barraEmpatia5"></div>
+                </div>
+              </div>
+              
+              <div class="progress-box">
+                <div class="progress-title">Total</div>
+                <div class="progress-bg">
+                  <div class="progress-bar" id="barraTotal5"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div> 
+
+        <div class="section">
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <h2 id="nomeC1" style="margin-bottom:20px;color:#F05A28;">
+                Roberto dos Santos
+              </h3>
+              <div class="metric-row">
+                <span>Saudação</span>
+                <strong id="mediaSaudacao6"></strong>
+              </div>
+              <div class="metric-row">
+                <span>Clareza</span>
+                <strong id="mediaClareza6"> </strong>
+              </div>
+              <div class="metric-row">
+                <span>Conhecimento</span>
+                <strong id="mediaConhecimento6"></strong>
+              </div>
+              <div class="metric-row">
+                <span>Resolução</span>
+                <strong id="mediaResolucao6"></strong>
+              </div>
+              <div class="metric-row">
+                <span>Empatia</span>
+                <strong id="mediaEmpatia6"></strong>
+              </div>
+              <div class="metric-row">
+                <span  class="fs-4 fw-bold">Total</span>
+                <strong class="total" id="totalRoberto"></strong>
+              </div>
+            </div>
+
+            <div class="metric-box">
+              <div class="progress-box">
+                <div class="progress-title">Saudação</div>
+                <div class="progress-bg">
+                  <div class="progress-bar" id="barraSaudacao6"></div>
+                </div>
+              </div>
+
+              <div class="progress-box">
+                <div class="progress-title">Clareza</div>
+                <div class="progress-bg">
+                  <div class="progress-bar" id="barraClareza6"></div>
+                </div>
+              </div>
+
+              <div class="progress-box">
+                <div class="progress-title">Conhecimento</div>
+                <div class="progress-bg">
+                  <div class="progress-bar" id="barraConhecimento6"></div>
+                </div>
+              </div>
+
+              <div class="progress-box">
+                <div class="progress-title">Resolução</div>
+                <div class="progress-bg">
+                  <div class="progress-bar" id="barraResolucao6"></div>
+                </div>
+              </div>
+
+              <div class="progress-box">
+                <div class="progress-title">Empatia</div>
+                <div class="progress-bg">
+                  <div class="progress-bar" id="barraEmpatia6"></div>
+                </div>
+              </div>
+              
+              <div class="progress-box">
+                <div class="progress-title">Total</div>
+                <div class="progress-bg">
+                  <div class="progress-bar" id="barraTotal6"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div> 
+
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="../script/contemplados.js"></script>
+</body>
+</html>
