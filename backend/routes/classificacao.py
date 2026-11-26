@@ -28,6 +28,9 @@ def classificacao():
         hoje = date.today()
         inicio_semana = hoje - timedelta(days=hoje.weekday())
         fim_semana = inicio_semana + timedelta(days=7)
+
+        inicio_semana1 = '2026-10-01'
+        fim_semana1 = '2026-11-30'
         
 
         try:
