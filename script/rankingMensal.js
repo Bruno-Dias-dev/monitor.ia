@@ -1,5 +1,33 @@
-const botaoMensal = document.getElementById("botaoPesquisar2");
-function atualizarAnalises(dados) {
+async function carregarAnalises(){
+    const token = localStorage.getItem("token");
+
+    if(!token) {
+    window.location.href = "login.html"
+        return
+    }
+
+    const response = await fetch("http://127.0.0.1:5001/api/classificacao", {
+        method: "GET",
+        headers: {
+            "Authorization": `Bearer ${token}`
+        }
+    });
+
+    console.log(response)
+
+    if (response.status === 401) {
+        localStorage.removeItem("token");
+        window.location.href = "login.html";
+        return
+    }
+
+    const dados = await response.json();
+
+    atualizarAnalises(dados);
+
+    }
+
+    function atualizarAnalises(dados) {
 
         const ranking = [...dados.registro].sort(
         (a, b) => Number(b.media_clareza) - Number(a.media_clareza)
@@ -287,7 +315,7 @@ function atualizarAnalises(dados) {
             }
         });
 
-       const listaMedias = dados.registro
+       let listaMedias = dados.registro
         .filter(item => item.contemplado && item.contemplado.toLowerCase() !== "null")
         .map(item => ({
             nome: item.contemplado,
@@ -340,41 +368,11 @@ function atualizarAnalises(dados) {
         nome6.innerText = listaMedias[5].nome;
         let pontuacao6 = document.getElementById("pontuacao6");
         pontuacao6.innerText = Number(listaMedias[5].media_total).toFixed(2);
-    
-        atualizarAnalises(dados);
-}
 
-async function carregarAnalises(){
-    const token = localStorage.getItem("token");
-
-    if(!token) {
-    window.location.href = "login.html"
-        return
     }
 
-    const response = await fetch("http://127.0.0.1:5001/api/classificacao", {
-        method: "GET",
-        headers: {
-            "Authorization": `Bearer ${token}`
-        }
-    });
-
-    console.log(response)
-
-    if (response.status === 401) {
-        localStorage.removeItem("token");
-        window.location.href = "login.html";
-        return
-    }
-
-    const dados = await response.json();
-
-    atualizarAnalises(dados);
-
-}
-    
-
-carregarAnalisesMensais();  
+carregarAnalises();
+const botaoMensal = document.getElementById("botaoPesquisar2");
 
 botaoMensal.addEventListener("click", async function (e) {
     e.preventDefault();
