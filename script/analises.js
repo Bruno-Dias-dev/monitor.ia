@@ -129,6 +129,7 @@ document
             }
 
             const dados = await resposta.json();
+            console.log(dados);
 
             
             // Token inválido ou expirado
@@ -214,7 +215,7 @@ function renderizarTabela() {
                     </td>
 
                     <td>
-                        ${escapeHtml(item.beneficiario)}
+                        ${escapeHtml(item.contemplado)}
                     </td>
 
                     <td>
