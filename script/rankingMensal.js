@@ -6,7 +6,17 @@ async function carregarAnalises(){
         return
     }
 
-    const response = await fetch("http://127.0.0.1:5001/api/classificacao", {
+    const seletorMes = document.getElementById("mesConsuta");
+    if (!seletorMes.value) {
+        const hoje = new Date();
+        seletorMes.value = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, "0")}`;
+    }
+    const dataMensal = seletorMes.value;
+    const [ano, mes] = dataMensal.split("-").map(Number);
+    const proximoMes = new Date(ano, mes, 1);
+    const dataFinal = `${proximoMes.getFullYear()}-${String(proximoMes.getMonth() + 1).padStart(2, "0")}-01`;
+
+    const response = await fetch(`http://127.0.0.1:5001/api/classificacao?data_inicial=${dataMensal}-01&data_final=${dataFinal}`, {
         method: "GET",
         headers: {
             "Authorization": `Bearer ${token}`
@@ -28,6 +38,8 @@ async function carregarAnalises(){
     }
 
     function atualizarAnalises(dados) {
+
+        atualizarRanking(dados);
 
         const ranking = [...dados.registro].sort(
         (a, b) => Number(b.media_clareza) - Number(a.media_clareza)
@@ -121,7 +133,7 @@ async function carregarAnalises(){
         const JmediaEmpatia = Number(registro["Jessica Freitas"]?.media_empatia ?? 0).toFixed(2);
         const JmediaSaudacao = Number(registro["Jessica Freitas"]?.media_saudacao ?? 0).toFixed(2);
         const JmediaResolucao = Number(registro["Jessica Freitas"]?.media_resolucao ?? 0).toFixed(2);
-        const Jnome = registro["Jessica Freitas"].contemplado;
+        const Jnome = registro["Jessica Freitas"]?.contemplado ?? 0;
 
         //Transformando em Number Jessica
         const JNMediaClareza = Number(JMediaClareza);
@@ -315,60 +327,61 @@ async function carregarAnalises(){
             }
         });
 
-       let listaMedias = dados.registro
+       const listaMedias = (dados.registro ?? [])
         .filter(item => item.contemplado && item.contemplado.toLowerCase() !== "null")
         .map(item => ({
-            nome: item.contemplado,
-            media_total: (
-            Number(item.media_clareza) +
-            Number(item.media_conhecimento) +
-            Number(item.media_empatia) +
-            Number(item.media_resolucao) +
-            Number(item.media_saudacao)
-            ) / 5
-        }))
+          nome: item.contemplado,
+          media_total: [
+            item.media_clareza,
+            item.media_conhecimento,
+            item.media_empatia,
+            item.media_resolucao,
+            item.media_saudacao
+        ].reduce((soma, valor) => soma + (Number(valor) || 0), 0) / 5
+    }))
         .sort((a, b) => b.media_total - a.media_total);
 
         console.log("Ranking:", listaMedias);
         
         console.log("dados recebidos:", dados);
-        console.log("nomes:", dados.registro.map(item => item.contemplado));
-
-        listaMedias.sort((a, b) => b.media_total - a.media_total);
+        console.log("nomes:", (dados.registro ?? []).map(item => item.contemplado));
 
         console.log("Lista média:", JSON.stringify(listaMedias, null, 2));
 
         // Ranking 
-        let nome1 = document.getElementById("nomePrimeiro");
-        nome1.innerText = listaMedias[0].nome;
-        let pontuacao1 = document.getElementById("pontuacao1");
-        pontuacao1.innerText = Number(listaMedias[0].media_total).toFixed(2);
+    }
 
-        let nome2 = document.getElementById("nomeSegundo");
-        nome2.innerText = listaMedias[1].nome;
-        let pontuacao2 = document.getElementById("pontuacao2");
-        pontuacao2.innerText = Number(listaMedias[1].media_total).toFixed(2);
+    function atualizarRanking(dados) {
+        const listaMedias = (dados.registro ?? [])
+            .filter(item => item.contemplado && item.contemplado.toLowerCase() !== "null")
+            .map(item => ({
+                nome: item.contemplado,
+                media_total: [
+                    item.media_clareza,
+                    item.media_conhecimento,
+                    item.media_empatia,
+                    item.media_resolucao,
+                    item.media_saudacao
+                ].reduce((soma, valor) => soma + (Number(valor) || 0), 0) / 5
+            }))
+            .sort((a, b) => b.media_total - a.media_total);
 
-        let nome3 = document.getElementById("nomeTerceiro");
-        nome3.innerText = listaMedias[2].nome;
-        let pontuacao3 = document.getElementById("pontuacao3");
-        pontuacao3.innerText = Number(listaMedias[2].media_total).toFixed(2);
+        const posicoesRanking = [
+            ["nomePrimeiro", "pontuacao1"],
+            ["nomeSegundo", "pontuacao2"],
+            ["nomeTerceiro", "pontuacao3"],
+            ["nomeQuarto", "pontuacao4"],
+            ["nomeQuinto", "pontuacao5"],
+            ["nomeSexto", "pontuacao6"]
+        ];
 
-        let nome4 = document.getElementById("nomeQuarto");
-        nome4.innerText = listaMedias[3].nome;
-        let pontuacao4 = document.getElementById("pontuacao4")
-        pontuacao4.innerText = Number(listaMedias[3].media_total).toFixed(2);
-
-        let nome5 = document.getElementById("nomeQuinto");
-        nome5.innerText = listaMedias[4].nome;
-        let pontuacao5 = document.getElementById("pontuacao5");
-        pontuacao5.innerText = Number(listaMedias[4].media_total).toFixed(2);
-
-        let nome6 = document.getElementById("nomeSexto");
-        nome6.innerText = listaMedias[5].nome;
-        let pontuacao6 = document.getElementById("pontuacao6");
-        pontuacao6.innerText = Number(listaMedias[5].media_total).toFixed(2);
-
+        posicoesRanking.forEach(([idNome, idPontuacao], indice) => {
+            const pessoa = listaMedias[indice];
+            document.getElementById(idNome).innerText = pessoa?.nome ?? "—";
+            document.getElementById(idPontuacao).innerText = pessoa
+                ? pessoa.media_total.toFixed(2)
+                : "—";
+        });
     }
 
 carregarAnalises();
@@ -380,6 +393,12 @@ botaoMensal.addEventListener("click", async function (e) {
     const dataMensal = document.getElementById("mesConsuta").value.trim();
     console.log(dataMensal);
 
+    if (!dataMensal) return;
+
+    const [ano, mes] = dataMensal.split("-").map(Number);
+    const proximoMes = new Date(ano, mes, 1);
+    const dataFinal = `${proximoMes.getFullYear()}-${String(proximoMes.getMonth() + 1).padStart(2, "0")}-01`;
+
     const token = localStorage.getItem("token");
 
     if(!token){
@@ -387,7 +406,7 @@ botaoMensal.addEventListener("click", async function (e) {
         return
     };
 
-    const response = await fetch(`http://127.0.0.1:5001/api/classificacao?data_inicial=${dataMensal}-01&data_final=${dataMensal}-30`, {
+    const response = await fetch(`http://127.0.0.1:5001/api/classificacao?data_inicial=${dataMensal}-01&data_final=${dataFinal}`, {
         method: "GET",
         headers: {
             "Content-Type": "application/json",
