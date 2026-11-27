@@ -315,70 +315,58 @@ async function carregarAnalises(){
             }
         });
 
-        const listaMedias = [
-            {
-                nome: "Barbara Aparecyda",
-                media_total: Btotal
-            },
-            {
-                nome: "Jessica Freitas",
-                media_total: Jtotal
-            },
-            {
-                nome: "Valdeilson Neves",
-                media_total: NVtotal
-            },
-            {
-                nome: "Matheus Moura De Lima",
-                media_total: mTotal
-            },
-            {
-                nome: "Bruna Quaresma",
-                media_total: BrunaTotal
-            },
-            {
-                nome: "Roberto Santos",
-                media_total: Rtotal
-            }
+       const listaMedias = dados.registro
+        .filter(item => item.contemplado && item.contemplado.toLowerCase() !== "null")
+        .map(item => ({
+            nome: item.contemplado,
+            media_total: (
+            Number(item.media_clareza) +
+            Number(item.media_conhecimento) +
+            Number(item.media_empatia) +
+            Number(item.media_resolucao) +
+            Number(item.media_saudacao)
+            ) / 5
+        }))
+        .sort((a, b) => b.media_total - a.media_total);
 
-        ];
+        console.log("Ranking:", listaMedias);
         
         console.log("dados recebidos:", dados);
         console.log("nomes:", dados.registro.map(item => item.contemplado));
 
         listaMedias.sort((a, b) => b.media_total - a.media_total);
 
-        console.log(listaMedias);
+        console.log("Lista média:", JSON.stringify(listaMedias, null, 2));
 
         // Ranking 
-        const nome1 = document.getElementById("nomePrimeiro");
+        let nome1 = document.getElementById("nomePrimeiro");
         nome1.innerText = listaMedias[0].nome;
-        const pontuacao1 = document.getElementById("pontuacao1");
+        let pontuacao1 = document.getElementById("pontuacao1");
         pontuacao1.innerText = Number(listaMedias[0].media_total).toFixed(2);
 
-        const nome2 = document.getElementById("nomeSegundo");
+        let nome2 = document.getElementById("nomeSegundo");
         nome2.innerText = listaMedias[1].nome;
-        const pontuacao2 = document.getElementById("pontuacao2");
+        let pontuacao2 = document.getElementById("pontuacao2");
         pontuacao2.innerText = Number(listaMedias[1].media_total).toFixed(2);
 
-        const nome3 = document.getElementById("nomeTerceiro");
+        let nome3 = document.getElementById("nomeTerceiro");
         nome3.innerText = listaMedias[2].nome;
-        const pontuacao3 = document.getElementById("pontuacao3");
+        let pontuacao3 = document.getElementById("pontuacao3");
         pontuacao3.innerText = Number(listaMedias[2].media_total).toFixed(2);
 
-        const nome4 = document.getElementById("nomeQuarto");
+        let nome4 = document.getElementById("nomeQuarto");
         nome4.innerText = listaMedias[3].nome;
-        const pontuacao4 = document.getElementById("pontuacao4")
+        let pontuacao4 = document.getElementById("pontuacao4")
         pontuacao4.innerText = Number(listaMedias[3].media_total).toFixed(2);
 
-        const nome5 = document.getElementById("nomeQuinto");
+        let nome5 = document.getElementById("nomeQuinto");
         nome5.innerText = listaMedias[4].nome;
-        const pontuacao5 = document.getElementById("pontuacao5");
+        let pontuacao5 = document.getElementById("pontuacao5");
         pontuacao5.innerText = Number(listaMedias[4].media_total).toFixed(2);
 
-        const nome6 = document.getElementById("nomeSexto");
+        let nome6 = document.getElementById("nomeSexto");
         nome6.innerText = listaMedias[5].nome;
-        const pontuacao6 = document.getElementById("pontuacao6");
+        let pontuacao6 = document.getElementById("pontuacao6");
         pontuacao6.innerText = Number(listaMedias[5].media_total).toFixed(2);
 
     }
@@ -411,11 +399,11 @@ botao.addEventListener("click", async function(e) {
 
     console.log(response);
 
-    const dados2 = await response.json();
+    const dados = await response.json();
     
-    console.log(`Dados 2 está aqui: ${dados2}`);
+    console.log(`Dados 2 está aqui: ${dados}`);
 
-    atualizarAnalises(dados2);
+    atualizarAnalises(dados);
 
     
 });
