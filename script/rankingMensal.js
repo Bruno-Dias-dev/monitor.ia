@@ -6,7 +6,7 @@ async function carregarAnalises(){
         return
     }
 
-    const seletorMes = document.getElementById("mesConsuta");
+    let seletorMes = document.getElementById("mesConsulta");
     if (!seletorMes.value) {
         const hoje = new Date();
         seletorMes.value = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, "0")}`;
@@ -15,7 +15,6 @@ async function carregarAnalises(){
     const [ano, mes] = dataMensal.split("-").map(Number);
     const proximoMes = new Date(ano, mes, 1);
     const dataFinal = `${proximoMes.getFullYear()}-${String(proximoMes.getMonth() + 1).padStart(2, "0")}-01`;
-
     const response = await fetch(`http://127.0.0.1:5001/api/classificacao?data_inicial=${dataMensal}-01&data_final=${dataFinal}`, {
         method: "GET",
         headers: {
@@ -38,8 +37,6 @@ async function carregarAnalises(){
     }
 
     function atualizarAnalises(dados) {
-
-        atualizarRanking(dados);
 
         const ranking = [...dados.registro].sort(
         (a, b) => Number(b.media_clareza) - Number(a.media_clareza)
@@ -239,7 +236,7 @@ async function carregarAnalises(){
         const resolucao = BmediaResolucao;
         const empatia = BmediaEmpatia;
 
-        // Roberto 
+        // Roberto  atribuindo valor a barra 
         document.getElementById("barraClareza6").style.width = `${RMediaClareza * 10}%`;
         document.getElementById("barraSaudacao6").style.width = `${RSaudacao * 10}%`;
         document.getElementById("barraClareza6").style.width = `${RMediaClareza * 10}%`;
@@ -249,7 +246,7 @@ async function carregarAnalises(){
         document.getElementById("barraTotal6").style.width = `${Rtotal * 10}%`;
 
         
-        // Barbara barra
+        // Barbara atribuindo valor a barra 
         document.getElementById("barraSaudacao").style.width = `${saudacao * 10}%`;
         document.getElementById("barraClareza").style.width = `${clareza * 10}%`;
         document.getElementById("barraConhecimento").style.width = `${conhecimento * 10}%`;
@@ -257,7 +254,7 @@ async function carregarAnalises(){
         document.getElementById("barraEmpatia").style.width = `${empatia * 10}%`;
         document.getElementById("barraTotal").style.width = `${Btotal * 10}%`;
 
-        // Valdeilson Barra
+        // Valdeilson atribuindo valor a barra 
         document.getElementById("barraSaudacao2").style.width = `${VmediaSaudacao * 10}%`;
         document.getElementById("barraClareza2").style.width = `${VMediaClareza * 10}%`;
         document.getElementById("barraConhecimento2").style.width = `${VmediaConhecimento * 10}%`;
@@ -265,7 +262,7 @@ async function carregarAnalises(){
         document.getElementById("barraEmpatia2").style.width = `${VmediaEmpatia * 10}%`;
         document.getElementById("barraTotal2").style.width = `${NVtotal * 10}%`;
 
-        // Jessica Barra
+        // Jessica atribuindo valor a barra 
         document.getElementById("barraSaudacao3").style.width = `${JmediaSaudacao * 10}%`;
         document.getElementById("barraClareza3").style.width = `${JMediaClareza * 10}%`;
         document.getElementById("barraConhecimento3").style.width = `${JmediaConhecimento * 10}%`;
@@ -274,7 +271,7 @@ async function carregarAnalises(){
         document.getElementById("barraTotal3").style.width = `${Jtotal * 10}%`;
 
 
-        // Matheus Barra 
+        // Matheus atribuindo valor a barra 
         document.getElementById("barraSaudacao4").style.width = `${mMediaSaudacao * 10}%`;
         document.getElementById("barraClareza4").style.width = `${mMediaClareza * 10}%`;
         document.getElementById("barraConhecimento4").style.width = `${mMediaConhecimento * 10}%`;
@@ -282,7 +279,7 @@ async function carregarAnalises(){
         document.getElementById("barraEmpatia4").style.width = `${mMediaEmpatia * 10}%`;
         document.getElementById("barraTotal4").style.width = `${mTotal * 10}%`;
 
-        // Bruna Barra 
+        // Bruna atribuindo valor a barra 
         document.getElementById("barraClareza5").style.width = `${BrunaMediaClareza * 10}%`;
         document.getElementById("barraSaudacao5").style.width = `${BrunaMediaSaudacao * 10}%`;
         document.getElementById("barraClareza5").style.width = `${BrunaMediaClareza * 10}%`;
@@ -291,42 +288,44 @@ async function carregarAnalises(){
         document.getElementById("barraEmpatia5").style.width = `${BrunaMediaEmpatia * 10}%`;
         document.getElementById("barraTotal5").style.width = `${BrunaTotal * 10}%`;
 
+        // Construção das notas animadas
+        if(ctx) {
+            new Chart(ctx, {
+                type: "bar",
 
+                data: {
+                    labels: [
+                        BmediaSaudacao,
+                        BMediaClareza,
+                        BmediaConhecimento,
+                        BmediaResolucao,
+                        BmediaEmpatia
+                    ],
 
-        new Chart(ctx, {
-            type: "bar",
+                    datasets: [{
+                        label: "Média",
+                        data: [
+                            8.5,
+                            7.8,
+                            9.0,
+                            8.2,
+                            9.5
+                        ]
+                    }]
+                },
 
-            data: {
-                labels: [
-                    BmediaSaudacao,
-                    BMediaClareza,
-                    BmediaConhecimento,
-                    BmediaResolucao,
-                    BmediaEmpatia
-                ],
-
-                datasets: [{
-                    label: "Média",
-                    data: [
-                        8.5,
-                        7.8,
-                        9.0,
-                        8.2,
-                        9.5
-                    ]
-                }]
-            },
-
-            options: {
-                scales: {
-                    y: {
-                        min: 0,
-                        max: 10
+                options: {
+                    scales: {
+                        y: {
+                            min: 0,
+                            max: 10
+                        }
                     }
                 }
-            }
-        });
+            });
+        }
 
+        //  Lista com média de cada colaborador
        const listaMedias = (dados.registro ?? [])
         .filter(item => item.contemplado && item.contemplado.toLowerCase() !== "null")
         .map(item => ({
@@ -348,49 +347,44 @@ async function carregarAnalises(){
 
         console.log("Lista média:", JSON.stringify(listaMedias, null, 2));
 
-        // Ranking 
-    }
+        // Limpa as seis posições
+        for (let indice = 1; indice <= 6; indice++) {
+            document.getElementById(`nome${indice}`).innerText = "";
+            document.getElementById(`pontuacao${indice}`).innerText = "";
+        }
 
-    function atualizarRanking(dados) {
-        const listaMedias = (dados.registro ?? [])
-            .filter(item => item.contemplado && item.contemplado.toLowerCase() !== "null")
-            .map(item => ({
-                nome: item.contemplado,
-                media_total: [
-                    item.media_clareza,
-                    item.media_conhecimento,
-                    item.media_empatia,
-                    item.media_resolucao,
-                    item.media_saudacao
-                ].reduce((soma, valor) => soma + (Number(valor) || 0), 0) / 5
-            }))
-            .sort((a, b) => b.media_total - a.media_total);
+        // Preenche com os resultados recebidos
+        for (let chave = 0; chave < Math.min(listaMedias.length, 6); chave++) {
+            const indice = chave + 1;
+            document.getElementById(`nome${indice}`).innerText = listaMedias[chave].nome;
+            document.getElementById(`pontuacao${indice}`).innerText =
+                Number(listaMedias[chave].media_total).toFixed(2);
+        }
 
-        const posicoesRanking = [
-            ["nomePrimeiro", "pontuacao1"],
-            ["nomeSegundo", "pontuacao2"],
-            ["nomeTerceiro", "pontuacao3"],
-            ["nomeQuarto", "pontuacao4"],
-            ["nomeQuinto", "pontuacao5"],
-            ["nomeSexto", "pontuacao6"]
-        ];
 
-        posicoesRanking.forEach(([idNome, idPontuacao], indice) => {
-            const pessoa = listaMedias[indice];
-            document.getElementById(idNome).innerText = pessoa?.nome ?? "—";
-            document.getElementById(idPontuacao).innerText = pessoa
-                ? pessoa.media_total.toFixed(2)
-                : "—";
-        });
+        // Imprimindo cada colaborador na tela, no ranking selecinado.
+        for(let chave = 0; chave < Math.min(listaMedias.length, 6); chave ++) {
+            const indice = chave + 1;
+
+            console.log(listaMedias[chave].media_total);
+            console.log(listaMedias[chave].nome);
+
+            let nome = document.getElementById(`nome${indice}`);
+            nome.innerText = listaMedias[chave].nome;
+
+            let valor = document.getElementById(`pontuacao${indice}`);
+            valor.innerText = listaMedias[chave].media_total.toFixed(2);
+        }
     }
 
 carregarAnalises();
+
 const botaoMensal = document.getElementById("botaoPesquisar2");
 
 botaoMensal.addEventListener("click", async function (e) {
     e.preventDefault();
 
-    const dataMensal = document.getElementById("mesConsuta").value.trim();
+    let dataMensal = document.getElementById("mesConsulta").value;
     console.log(dataMensal);
 
     if (!dataMensal) return;
@@ -398,6 +392,10 @@ botaoMensal.addEventListener("click", async function (e) {
     const [ano, mes] = dataMensal.split("-").map(Number);
     const proximoMes = new Date(ano, mes, 1);
     const dataFinal = `${proximoMes.getFullYear()}-${String(proximoMes.getMonth() + 1).padStart(2, "0")}-01`;
+    const dataSelecionada = new Date(ano, mes - 1, 1);
+    const nomeMes =  dataSelecionada.toLocaleDateString("pt-BR", {
+    month: "long"
+    });
 
     const token = localStorage.getItem("token");
 
@@ -424,7 +422,9 @@ botaoMensal.addEventListener("click", async function (e) {
 
     const dados = await response.json();
 
-    console.log(dados);
+    novoRankingNome = document.getElementById("Total1");
+    novoRankingNome.textContent = `Ranking do mês | ${nomeMes}`;
+
 
     atualizarAnalises(dados);
 

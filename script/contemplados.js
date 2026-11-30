@@ -337,8 +337,24 @@ async function carregarAnalises(){
 
         console.log("Lista média:", JSON.stringify(listaMedias, null, 2));
 
-        for(let chave in listaMedias) {
-            const indice = Number(chave) + 1;
+        // Limpa as seis posições
+        for (let indice = 1; indice <= 6; indice++) {
+            document.getElementById(`nome${indice}`).innerText = "";
+            document.getElementById(`pontuacao${indice}`).innerText = "";
+        }
+
+        // Preenche com os resultados recebidos
+        for (let chave = 0; chave < Math.min(listaMedias.length, 6); chave++) {
+            const indice = chave + 1;
+            document.getElementById(`nome${indice}`).innerText = listaMedias[chave].nome;
+            document.getElementById(`pontuacao${indice}`).innerText =
+                Number(listaMedias[chave].media_total).toFixed(2);
+        }
+
+
+        // Imprimindo cada colaborador na tela, no ranking selecinado.
+        for(let chave = 0; chave < Math.min(listaMedias.length, 6); chave ++) {
+            const indice = chave + 1;
 
             console.log(listaMedias[chave].media_total);
             console.log(listaMedias[chave].nome);
