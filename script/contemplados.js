@@ -279,42 +279,41 @@ async function carregarAnalises(){
         document.getElementById("barraEmpatia5").style.width = `${BrunaMediaEmpatia * 10}%`;
         document.getElementById("barraTotal5").style.width = `${BrunaTotal * 10}%`;
 
+        if(ctx) {
+            new Chart(ctx, {
+                type: "bar",
 
+                data: {
+                    labels: [
+                        BmediaSaudacao,
+                        BMediaClareza,
+                        BmediaConhecimento,
+                        BmediaResolucao,
+                        BmediaEmpatia
+                    ],
 
-        new Chart(ctx, {
-            type: "bar",
+                    datasets: [{
+                        label: "Média",
+                        data: [
+                            8.5,
+                            7.8,
+                            9.0,
+                            8.2,
+                            9.5
+                        ]
+                    }]
+                },
 
-            data: {
-                labels: [
-                    BmediaSaudacao,
-                    BMediaClareza,
-                    BmediaConhecimento,
-                    BmediaResolucao,
-                    BmediaEmpatia
-                ],
-
-                datasets: [{
-                    label: "Média",
-                    data: [
-                        8.5,
-                        7.8,
-                        9.0,
-                        8.2,
-                        9.5
-                    ]
-                }]
-            },
-
-            options: {
-                scales: {
-                    y: {
-                        min: 0,
-                        max: 10
+                options: {
+                    scales: {
+                        y: {
+                            min: 0,
+                            max: 10
+                        }
                     }
                 }
-            }
-        });
-
+            });
+        }
        const listaMedias = dados.registro
         .filter(item => item.contemplado && item.contemplado.toLowerCase() !== "null")
         .map(item => ({
@@ -338,37 +337,19 @@ async function carregarAnalises(){
 
         console.log("Lista média:", JSON.stringify(listaMedias, null, 2));
 
-        // Ranking 
-        let nome1 = document.getElementById("nomePrimeiro");
-        nome1.innerText = listaMedias[0].nome;
-        let pontuacao1 = document.getElementById("pontuacao1");
-        pontuacao1.innerText = Number(listaMedias[0].media_total).toFixed(2);
+        for(let chave in listaMedias) {
+            const indice = Number(chave) + 1;
 
-        let nome2 = document.getElementById("nomeSegundo");
-        nome2.innerText = listaMedias[1].nome;
-        let pontuacao2 = document.getElementById("pontuacao2");
-        pontuacao2.innerText = Number(listaMedias[1].media_total).toFixed(2);
+            console.log(listaMedias[chave].media_total);
+            console.log(listaMedias[chave].nome);
 
-        let nome3 = document.getElementById("nomeTerceiro");
-        nome3.innerText = listaMedias[2].nome;
-        let pontuacao3 = document.getElementById("pontuacao3");
-        pontuacao3.innerText = Number(listaMedias[2].media_total).toFixed(2);
+            let nome = document.getElementById(`nome${indice}`);
+            nome.innerText = listaMedias[chave].nome;
 
-        let nome4 = document.getElementById("nomeQuarto");
-        nome4.innerText = listaMedias[3].nome;
-        let pontuacao4 = document.getElementById("pontuacao4")
-        pontuacao4.innerText = Number(listaMedias[3].media_total).toFixed(2);
-
-        let nome5 = document.getElementById("nomeQuinto");
-        nome5.innerText = listaMedias[4].nome;
-        let pontuacao5 = document.getElementById("pontuacao5");
-        pontuacao5.innerText = Number(listaMedias[4].media_total).toFixed(2);
-
-        let nome6 = document.getElementById("nomeSexto");
-        nome6.innerText = listaMedias[5].nome;
-        let pontuacao6 = document.getElementById("pontuacao6");
-        pontuacao6.innerText = Number(listaMedias[5].media_total).toFixed(2);
-
+            let valor = document.getElementById(`pontuacao${indice}`);
+            valor.innerText = listaMedias[chave].media_total;
+        }
+            
     }
 
 carregarAnalises();
