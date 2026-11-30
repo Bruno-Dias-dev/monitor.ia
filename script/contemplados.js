@@ -201,7 +201,7 @@ async function carregarAnalises(){
         document.getElementById("media_empatia3").innerText = JmediaEmpatia;
         document.getElementById("mediaResolucao3").innerText = JmediaResolucao;
         document.getElementById("totalJessica").innerText = Jtotal.toFixed(2);
-
+1
         // Matheus inserindo métricas
         document.getElementById("mediaClareza4").innerText = NmMediaClareza;
         document.getElementById("mediaSaudacao4").innerText = mMediaSaudacao;
@@ -209,7 +209,7 @@ async function carregarAnalises(){
         document.getElementById("mediaEmpatia4").innerText = mMediaEmpatia;
         document.getElementById("mediaResolucao4").innerText = mMediaResolucao;
         document.getElementById("mediaEmpatia4").innerText = mMediaEmpatia;
-        document.getElementById("totalMatheus").innerText = mTotal;
+        document.getElementById("totalMatheus").innerText = mTotal.toFixed(2);
 
         // Bruna Quaresma inserindo métricas
         document.getElementById("mediaClareza5").innerText  = BrunaMediaClareza;
@@ -347,7 +347,7 @@ async function carregarAnalises(){
             nome.innerText = listaMedias[chave].nome;
 
             let valor = document.getElementById(`pontuacao${indice}`);
-            valor.innerText = listaMedias[chave].media_total;
+            valor.innerText = listaMedias[chave].media_total.toFixed(2);
         }
             
     }
@@ -383,6 +383,9 @@ botao.addEventListener("click", async function(e) {
     const dados = await response.json();
     
     console.log(`Dados 2 está aqui: ${dados}`);
+
+    novoRankingNome = document.getElementById("Total1");
+    novoRankingNome.textContent = `Ranking do Período | ${dataInicial} a ${dataFinal}`;
 
     atualizarAnalises(dados);
 
