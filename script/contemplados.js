@@ -387,7 +387,7 @@ botao.addEventListener("click", async function(e) {
 
     console.log(dataFinal, dataInicial)
     
-    const response = await fetch(`http://127.0.0.1:5001/api/classificacao?data_inicial=${dataInicial}&data_final=${dataFinal}`, {
+    const response = await fetch(`/api/classificacao?data_inicial=${dataInicial}&data_final=${dataFinal}`, {
         method:"GET",
         headers: {
             "Authorization": `Bearer ${token}`

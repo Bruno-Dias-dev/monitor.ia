@@ -404,7 +404,7 @@ botaoMensal.addEventListener("click", async function (e) {
         return
     };
 
-    const response = await fetch(`http://127.0.0.1:5001/api/classificacao?data_inicial=${dataMensal}-01&data_final=${dataFinal}`, {
+    const response = await fetch(`/api/classificacao?data_inicial=${dataMensal}-01&data_final=${dataFinal}`, {
         method: "GET",
         headers: {
             "Content-Type": "application/json",
