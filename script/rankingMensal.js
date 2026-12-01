@@ -15,7 +15,7 @@ async function carregarAnalises(){
     const [ano, mes] = dataMensal.split("-").map(Number);
     const proximoMes = new Date(ano, mes, 1);
     const dataFinal = `${proximoMes.getFullYear()}-${String(proximoMes.getMonth() + 1).padStart(2, "0")}-01`;
-    const response = await fetch(`http://127.0.0.1:5001/api/classificacao?data_inicial=${dataMensal}-01&data_final=${dataFinal}`, {
+    const response = await fetch(`/api/classificacao?data_inicial=${dataMensal}-01&data_final=${dataFinal}`, {
         method: "GET",
         headers: {
             "Authorization": `Bearer ${token}`
