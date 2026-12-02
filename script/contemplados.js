@@ -51,7 +51,21 @@ async function carregarAnalises(){
         const iMediaConhecimento = Number(registro["Inaiara Romero Paz"]?.media_conhecimento ?? 0);
         const iMediaEmpatia = Number(registro["Inaiara Romero Paz"]?.media_conhecimento ?? 0);
         const iMediaResolucao = Number(registro["Inaiara Romero Paz"]?.media_resolucao ?? 0);
-       const iMediaSaudacao = Number(registro["Inaiara Romero Paz"]?.media_saudacao ?? 0); 
+        const iMediaSaudacao = Number(registro["Inaiara Romero Paz"]?.media_saudacao ?? 0); 
+
+        const tMediaClareza = Number(registro["Thamires Surreição"]?.media_clareza ?? 0);
+        const tMediaConhecimento = Number(registro["Thamires Surreição"]?.media_conhecimento ?? 0);
+        const tMediaEmpatia = Number(registro["Thamires Surreição"]?.media_conhecimento ?? 0);
+        const tMediaResolucao = Number(registro["Thamires Surreição"]?.media_resolucao ?? 0);
+        const tMediaSaudacao = Number(registro["IThamires Surreição"]?.media_saudacao ?? 0); 
+
+        const tTotal = (
+            tMediaClareza +
+            tMediaConhecimento + 
+            tMediaEmpatia + 
+            tMediaResolucao + 
+            tMediaSaudacao
+        ) / 5;
 
         // Calculando média das notas do Roberto
         const Rtotal = (
@@ -70,8 +84,9 @@ async function carregarAnalises(){
             iMediaResolucao + 
             iMediaSaudacao
         ) / 5;
-        console.log("Inaiara abaixo")
-        console.log(iTotal, iMediaClareza, iMediaConhecimento, iMediaEmpatia,iMediaResolucao, iMediaSaudacao)
+
+        console.log("Thamires abaixo")
+        console.log(tTotal, tMediaClareza, tMediaConhecimento, tMediaEmpatia, tMediaResolucao, tMediaSaudacao)
         
         // Bárbara Aparecyda Captura
         const BMediaClareza = Number(registro["Barbara Aparecyda"]?.media_clareza ?? 0).toFixed(2);
@@ -127,8 +142,6 @@ async function carregarAnalises(){
             mMediaResolucao +
             mMediaSaudacao
         ) / 5; 
-
-
 
         console.log(mMediaClareza, mMediaEmpatia, mMediaConhecimento, mMediaResolucao, mMediaSaudacao, mTotal);
 
@@ -186,6 +199,14 @@ async function carregarAnalises(){
         ) / 5;
 
         const NVtotal = Vtotal.toFixed(2);
+
+        // Thamires Romero
+        document.getElementById("mediaClareza8").innerText = tMediaClareza.toFixed(2);
+        document.getElementById("mediaSaudacao8").innerText = tMediaSaudacao.toFixed(2);
+        document.getElementById("mediaConhecimento8").innerText = tMediaConhecimento.toFixed(2);
+        document.getElementById("mediaEmpatia8").innerText = tMediaEmpatia.toFixed(2);
+        document.getElementById("mediaResolucao8").innerText = tMediaResolucao.toFixed(2);
+        document.getElementById("totalThamires").innerText = tTotal.toFixed(2);
 
         // Inaiara Romero
         document.getElementById("mediaClareza7").innerText = iMediaClareza.toFixed(2);
@@ -252,8 +273,17 @@ async function carregarAnalises(){
         const resolucao = BmediaResolucao;
         const empatia = BmediaEmpatia;
 
+        // Inaiara
+        document.getElementById("barraClareza8").style.width = `${tMediaClareza * 10}%`;
+        document.getElementById("barraSaudacao8").style.width = `${tMediaSaudacao * 10}%`;
+        document.getElementById("barraClareza8").style.width = `${tMediaClareza * 10}%`;
+        document.getElementById("barraConhecimento8").style.width = `${tMediaConhecimento * 10}%`;
+        document.getElementById("barraResolucao8").style.width = `${tMediaResolucao * 10}%`;
+        document.getElementById("barraEmpatia8").style.width = `${tMediaEmpatia * 10}%`;
+        document.getElementById("barraTotal8").style.width = `${tTotal * 10}%`;
+
         
-        // Roberto 
+        // Inaiara
         document.getElementById("barraClareza7").style.width = `${iMediaClareza * 10}%`;
         document.getElementById("barraSaudacao7").style.width = `${iMediaSaudacao * 10}%`;
         document.getElementById("barraClareza7").style.width = `${iMediaClareza * 10}%`;
@@ -388,7 +418,7 @@ async function carregarAnalises(){
 
 
         // Imprimindo cada colaborador na tela, no ranking selecinado.
-        for(let chave = 0; chave < Math.min(listaMedias.length, 6); chave ++) {
+        for(let chave = 0; chave < Math.min(listaMedias.length, 10); chave ++) {
             const indice = chave + 1;
 
             console.log(listaMedias[chave].media_total);
