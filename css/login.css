@@ -14,6 +14,30 @@
             padding: 30px;
             background: white;
         }
+        .campo-senha {
+        position: relative;
+        display: block;
+        }
+
+        .campo-senha input {
+            padding-right: 36px;
+        }
+
+        .campo-senha button {
+            position: absolute;
+            right: 6px;
+            top: 56px;
+            transform: translateY(-50%);
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
 
         .error {
             position: absolute;

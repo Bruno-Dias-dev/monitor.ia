@@ -1,5 +1,18 @@
 ﻿console.log("JS carregou");
 
+const inputSenha = document.getElementById("senha");
+const botao = document.getElementById("alternarSenha");
+
+botao.addEventListener("click", () => {
+    const estaOculta = inputSenha.type === "password";
+    inputSenha.type = estaOculta ? "text" : "password";
+    botao.innerHTML = estaOculta
+        ? '<i class="bi bi-eye-slash"></i>'
+        : '<i class="bi bi-eye"></i>';
+    botao.setAttribute("aria-label", estaOculta ? "Ocultar senha" : "Mostrar senha");
+    botao.setAttribute("aria-pressed", String(estaOculta));
+});
+
 document.getElementById("loginForm").addEventListener("submit", async function(e){
     e.preventDefault();
 
@@ -44,3 +57,4 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
             </div>`;
     }
 });
+
