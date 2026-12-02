@@ -47,6 +47,12 @@ async function carregarAnalises(){
         const RSaudacao = Number(registro["Roberto Santos"]?.media_saudacao?? 0);
         const RResolucao = Number(registro["Roberto Santos"]?.media_resolucao ?? 0);
 
+        const iMediaClareza = Number(registro["Inaiara Romero Paz"]?.media_clareza ?? 0);
+        const iMediaConhecimento = Number(registro["Inaiara Romero Paz"]?.media_conhecimento ?? 0);
+        const iMediaEmpatia = Number(registro["Inaiara Romero Paz"]?.media_conhecimento ?? 0);
+        const iMediaResolucao = Number(registro["Inaiara Romero Paz"]?.media_resolucao ?? 0);
+       const iMediaSaudacao = Number(registro["Inaiara Romero Paz"]?.media_saudacao ?? 0); 
+
         // Calculando média das notas do Roberto
         const Rtotal = (
             RMediaClareza + 
@@ -55,6 +61,17 @@ async function carregarAnalises(){
             RSaudacao + 
             RResolucao
         ) / 5;
+
+
+        const iTotal = (
+            iMediaClareza + 
+            iMediaConhecimento + 
+            iMediaEmpatia + 
+            iMediaResolucao + 
+            iMediaSaudacao
+        ) / 5;
+        console.log("Inaiara abaixo")
+        console.log(iTotal, iMediaClareza, iMediaConhecimento, iMediaEmpatia,iMediaResolucao, iMediaSaudacao)
         
         // Bárbara Aparecyda Captura
         const BMediaClareza = Number(registro["Barbara Aparecyda"]?.media_clareza ?? 0).toFixed(2);
@@ -170,6 +187,14 @@ async function carregarAnalises(){
 
         const NVtotal = Vtotal.toFixed(2);
 
+        // Inaiara Romero
+        document.getElementById("mediaClareza7").innerText = iMediaClareza.toFixed(2);
+        document.getElementById("mediaSaudacao7").innerText = iMediaSaudacao.toFixed(2);
+        document.getElementById("mediaConhecimento7").innerText = iMediaConhecimento.toFixed(2);
+        document.getElementById("mediaEmpatia7").innerText = iMediaEmpatia.toFixed(2);
+        document.getElementById("mediaResolucao7").innerText = iMediaResolucao.toFixed(2);
+        document.getElementById("totalInaiara").innerText = iTotal.toFixed(2);
+
         // Roberto inserindo métricas
         document.getElementById("mediaClareza6").innerText = RMediaClareza.toFixed(2);
         document.getElementById("mediaSaudacao6").innerText = RSaudacao.toFixed(2);
@@ -226,6 +251,16 @@ async function carregarAnalises(){
         const conhecimento = BmediaConhecimento;
         const resolucao = BmediaResolucao;
         const empatia = BmediaEmpatia;
+
+        
+        // Roberto 
+        document.getElementById("barraClareza7").style.width = `${iMediaClareza * 10}%`;
+        document.getElementById("barraSaudacao7").style.width = `${iMediaSaudacao * 10}%`;
+        document.getElementById("barraClareza7").style.width = `${iMediaClareza * 10}%`;
+        document.getElementById("barraConhecimento7").style.width = `${iMediaConhecimento * 10}%`;
+        document.getElementById("barraResolucao7").style.width = `${iMediaResolucao * 10}%`;
+        document.getElementById("barraEmpatia7").style.width = `${iMediaEmpatia * 10}%`;
+        document.getElementById("barraTotal7").style.width = `${iTotal * 10}%`;
 
         // Roberto 
         document.getElementById("barraClareza6").style.width = `${RMediaClareza * 10}%`;
