@@ -15,6 +15,13 @@
             background: white;
         }
 
+        .error {
+            position: absolute;
+            top: 500px;
+            left: 880px;
+            margin: 0;
+        }
+
         .logo{
             font-size: 28px;
             font-weight: bold;
