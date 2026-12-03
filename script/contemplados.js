@@ -473,13 +473,13 @@ async function carregarAnalises(){
         console.log("Lista média:", JSON.stringify(listaMedias, null, 2));
 
         // Limpa as seis posições
-        for (let indice = 1; indice <= 6; indice++) {
+        for (let indice = 1; indice <= 11; indice++) {
             document.getElementById(`nome${indice}`).innerText = "";
             document.getElementById(`pontuacao${indice}`).innerText = "";
         }
 
         // Preenche com os resultados recebidos
-        for (let chave = 0; chave < Math.min(listaMedias.length, 6); chave++) {
+        for (let chave = 0; chave < Math.min(listaMedias.length, 11); chave++) {
             const indice = chave + 1;
             document.getElementById(`nome${indice}`).innerText = listaMedias[chave].nome;
             document.getElementById(`pontuacao${indice}`).innerText =
@@ -488,7 +488,7 @@ async function carregarAnalises(){
 
 
         // Imprimindo cada colaborador na tela, no ranking selecinado.
-        for(let chave = 0; chave < Math.min(listaMedias.length, 10); chave ++) {
+        for(let chave = 0; chave < Math.min(listaMedias.length, 11); chave ++) {
             const indice = chave + 1;
 
             console.log(listaMedias[chave].media_total);
