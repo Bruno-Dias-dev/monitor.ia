@@ -41,6 +41,10 @@ const modal = new bootstrap.Modal(
 );
 
 let registros = [];
+const selecionadas = new Set();
+const seletorTodas = document.getElementById("selecionarTodas");
+const botaoBaixarExcel = document.getElementById("botaoBaixarExcel");
+const contadorSelecionadas = document.getElementById("contadorSelecionadas");
 
 
 function texto(valor) {
@@ -152,6 +156,7 @@ document
 
 
             registros = dados.registros || [];
+            selecionadas.clear();
 
             renderizarTabela();
 
@@ -163,7 +168,7 @@ document
 
             corpoTabela.innerHTML = `
                 <tr>
-                    <td colspan="8" class="empty-state">
+                    <td colspan="9" class="empty-state">
                         Não foi possível carregar os resultados.
                     </td>
                 </tr>
@@ -187,11 +192,14 @@ function renderizarTabela() {
 
         corpoTabela.innerHTML = `
             <tr>
-                <td colspan="8" class="empty-state">
+                <td colspan="9" class="empty-state">
                     Nenhuma avaliação encontrada para o período informado.
                 </td>
             </tr>
         `;
+
+        seletorTodas.checked = false;
+        atualizarEstadoExportacao();
 
         return;
     }
@@ -202,6 +210,7 @@ function renderizarTabela() {
 
             return `
                 <tr>
+                    <td><input type="checkbox" class="selecao-avaliacao" data-indice="${indice}" aria-label="Selecionar avaliação ${escapeHtml(item.identificador_unico)}"></td>
                     <td>
                         ${escapeHtml(formatarData(item.data))}
                     </td>
@@ -243,12 +252,16 @@ function renderizarTabela() {
 
         })
         .join("");
+
+    seletorTodas.disabled = false;
+    seletorTodas.checked = false;
+    atualizarEstadoExportacao();
 }
 
 
 corpoTabela.addEventListener("click", event => {
 
-    const botao = event.target.closest("[data-indice]");
+    const botao = event.target.closest(".detail-button");
 
 
     if (botao) {
@@ -259,6 +272,60 @@ corpoTabela.addEventListener("click", event => {
 
     }
 
+});
+
+corpoTabela.addEventListener("change", event => {
+    if (!event.target.matches(".selecao-avaliacao")) return;
+    const indice = Number(event.target.dataset.indice);
+    if (event.target.checked) selecionadas.add(indice);
+    else selecionadas.delete(indice);
+    seletorTodas.checked = registros.length > 0 && selecionadas.size === registros.length;
+    atualizarEstadoExportacao();
+});
+
+seletorTodas.addEventListener("change", () => {
+    selecionadas.clear();
+    if (seletorTodas.checked) registros.forEach((_, indice) => selecionadas.add(indice));
+    corpoTabela.querySelectorAll(".selecao-avaliacao").forEach(checkbox => {
+        checkbox.checked = seletorTodas.checked;
+    });
+    atualizarEstadoExportacao();
+});
+
+function atualizarEstadoExportacao() {
+    contadorSelecionadas.textContent = `${selecionadas.size} avaliação(ões) selecionada(s)`;
+    botaoBaixarExcel.disabled = selecionadas.size === 0;
+    seletorTodas.disabled = registros.length === 0;
+}
+
+botaoBaixarExcel.addEventListener("click", () => {
+    if (!selecionadas.size || typeof XLSX === "undefined") {
+        mensagem.textContent = "Não foi possível preparar o arquivo Excel.";
+        mensagem.classList.add("error");
+        return;
+    }
+
+    const colunas = [
+        ["id", "ID"], ["identificador_unico", "Identificador"], ["data", "Data"],
+        ["canal", "Canal"], ["contemplado", "Contemplado"], ["beneficiario", "Beneficiário"],
+        ["numero", "Número"], ["saudacao", "Saudação"], ["clareza", "Clareza"],
+        ["conhecimento", "Conhecimento"], ["resolucao", "Resolução"], ["empatia", "Empatia"],
+        ["score_qualidade", "Score de qualidade"], ["risco_processo", "Risco do processo"],
+        ["resolvido", "Resolvido"], ["reincidencia", "Reincidência"], ["observacoes", "Observações"],
+        ["acao_gerencial", "Ação gerencial"], ["conversacao", "Conversa"], ["criado_em", "Criado em"]
+    ];
+    const linhas = Array.from(selecionadas, indice => registros[indice]).filter(Boolean).map(registro =>
+        Object.fromEntries(colunas.map(([campo, titulo]) => {
+            const valor = registro[campo];
+            return [titulo, valor !== null && typeof valor === "object" ? JSON.stringify(valor) : valor ?? ""];
+        }))
+    );
+    const planilha = XLSX.utils.json_to_sheet(linhas);
+    const pastaTrabalho = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(pastaTrabalho, planilha, "Avaliações");
+    const inicial = document.getElementById("dataInicial").value || "inicio";
+    const final = document.getElementById("dataFinal").value || "fim";
+    XLSX.writeFile(pastaTrabalho, `avaliacoes_${inicial}_a_${final}.xlsx`);
 });
 
 

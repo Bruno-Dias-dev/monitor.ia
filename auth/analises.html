@@ -45,10 +45,18 @@
         </section>
 
         <section class="section results-section">
+          <div class="export-toolbar">
+            <label class="select-all-option">
+              <input type="checkbox" id="selecionarTodas" disabled>
+              Selecionar todas
+            </label>
+            <span id="contadorSelecionadas" aria-live="polite">0 avaliações selecionadas</span>
+            <button type="button" id="botaoBaixarExcel" class="btn btn-success" disabled>Baixar em Excel</button>
+          </div>
           <div class="table-responsive">
             <table class="table table-hover align-middle" id="tabelaAvaliacoes">
-              <thead><tr><th>Data</th><th>Identificador</th><th>Canal</th><th>Contemplado</th><th>Score</th><th>Risco</th><th>Resolvido</th><th></th></tr></thead>
-              <tbody><tr><td colspan="8" class="empty-state">Informe o período para consultar as avaliações.</td></tr></tbody>
+              <thead><tr><th scope="col">Selecionar</th><th>Data</th><th>Identificador</th><th>Canal</th><th>Contemplado</th><th>Score</th><th>Risco</th><th>Resolvido</th><th></th></tr></thead>
+              <tbody><tr><td colspan="9" class="empty-state">Informe o período para consultar as avaliações.</td></tr></tbody>
             </table>
           </div>
         </section>
@@ -64,6 +72,7 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="../script/analises.js"></script>
 </body>
 </html>
