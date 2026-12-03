@@ -6,7 +6,7 @@ async function carregarAnalises(){
         return
     }
 
-    const response = await fetch("/api/classificacao", {
+    const response = await fetch("http://127.0.0.1:5001/api/classificacao", {
         method: "GET",
         headers: {
             "Authorization": `Bearer ${token}`
@@ -104,11 +104,11 @@ async function carregarAnalises(){
         console.log(tTotal, tMediaClareza, tMediaConhecimento, tMediaEmpatia, tMediaResolucao, tMediaSaudacao)
 
         // Dara Captura
-        const dMediaClareza = Number(registro["Dara Cristina"]?.media_clareza ?? 0).toFixed(2);
-        const dMediaConhecimento = Number(registro["Dara Cristina"]?.media_conhecimento ?? 0).toFixed(2);
-        const dMediaEmpatia = Number(registro["Dara Cristina"]?.media_empatia ?? 0).toFixed(2);
-        const dMediaSaudacao = Number(registro["Dara Cristina"]?.media_saudacao ?? 0).toFixed(2);
-        const dMediaResolucao = Number(registro["Dara Cristina"]?.media_resolucao ?? 0).toFixed(2);
+        const dMediaClareza = Number(registro["Dara Cristina"]?.media_clareza ?? 0);
+        const dMediaConhecimento = Number(registro["Dara Cristina"]?.media_conhecimento ?? 0);
+        const dMediaEmpatia = Number(registro["Dara Cristina"]?.media_empatia ?? 0);
+        const dMediaSaudacao = Number(registro["Dara Cristina"]?.media_saudacao ?? 0);
+        const dMediaResolucao = Number(registro["Dara Cristina"]?.media_resolucao ?? 0);
         
         // Bárbara Aparecyda Captura
         const BMediaClareza = Number(registro["Barbara Aparecyda"]?.media_clareza ?? 0).toFixed(2);
@@ -131,6 +131,10 @@ async function carregarAnalises(){
             dMediaSaudacao +
             dMediaResolucao 
         ) / 5;
+
+        Number(dTotal);
+
+        console.log(`Valor da média total Dara: ${dTotal}`);
 
         // Calculando média das notas da Bruna
         const Btotal = (
@@ -231,16 +235,16 @@ async function carregarAnalises(){
         const NVtotal = Vtotal.toFixed(2);
 
 
-        // Thamires Romero
-        document.getElementById("mediaClareza9").innerText = dMediaClareza.toFixed(2);
-        document.getElementById("mediaSaudacao9").innerText = dMediaSaudacao.toFixed(2);
-        document.getElementById("mediaConhecimento9").innerText = dMediaConhecimento.toFixed(2);
-        document.getElementById("mediaEmpatia9").innerText = dMediaEmpatia.toFixed(2);
-        document.getElementById("mediaResolucao9").innerText = dMediaResolucao.toFixed(2);
+        // Wellington 
+        document.getElementById("mediaClareza10").innerText = dMediaClareza;
+        document.getElementById("mediaSaudacao10").innerText = dMediaSaudacao;
+        document.getElementById("mediaConhecimento10").innerText = dMediaConhecimento;
+        document.getElementById("mediaEmpatia10").innerText = dMediaEmpatia;
+        document.getElementById("mediaResolucao10").innerText = dMediaResolucao;
         document.getElementById("totalDara").innerText = dTotal.toFixed(2);
 
         
-        // Thamires Romero
+        // Dara
         document.getElementById("mediaClareza9").innerText = wMediaClareza.toFixed(2);
         document.getElementById("mediaSaudacao9").innerText = wMediaSaudacao.toFixed(2);
         document.getElementById("mediaConhecimento9").innerText = wMediaConhecimento.toFixed(2);
@@ -332,7 +336,7 @@ async function carregarAnalises(){
         document.getElementById("barraTotal9").style.width = `${wTotal * 10}%`;
 
 
-        // Inaiara
+        // Thamires
         document.getElementById("barraClareza8").style.width = `${tMediaClareza * 10}%`;
         document.getElementById("barraSaudacao8").style.width = `${tMediaSaudacao * 10}%`;
         document.getElementById("barraClareza8").style.width = `${tMediaClareza * 10}%`;
