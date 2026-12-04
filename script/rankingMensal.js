@@ -48,6 +48,54 @@ async function carregarAnalises(){
         dados.registro.map(item => [item.contemplado, item])
         );
         console.log(dados);
+
+        // Inaiara
+        const iMediaClareza = Number(registro["Inaiara Romero Paz"]?.media_clareza ?? 0);
+        const iMediaConhecimento = Number(registro["Inaiara Romero Paz"]?.media_conhecimento ?? 0);
+        const iMediaEmpatia = Number(registro["Inaiara Romero Paz"]?.media_conhecimento ?? 0);
+        const iMediaResolucao = Number(registro["Inaiara Romero Paz"]?.media_resolucao ?? 0);
+        const iMediaSaudacao = Number(registro["Inaiara Romero Paz"]?.media_saudacao ?? 0); 
+
+        const iTotal = (
+            iMediaClareza + 
+            iMediaConhecimento + 
+            iMediaEmpatia + 
+            iMediaResolucao + 
+            iMediaSaudacao
+        ) / 5;
+
+        const wMediaClareza = Number(registro["WELLINGTON ALVES"]?.media_clareza ?? 0);
+        const wMediaConhecimento = Number(registro["WELLINGTON ALVES"]?.media_conhecimento ?? 0);
+        const wMediaEmpatia = Number(registro["WELLINGTON ALVES"]?.media_empatia ?? 0);
+        const wMediaSaudacao = Number(registro["WELLINGTON ALVES"]?.media_saudacao?? 0);
+        const wMediaResolucao = Number(registro["WELLINGTON ALVES"]?.media_resolucao ?? 0);   
+        
+        const wTotal = (
+            wMediaClareza + 
+            wMediaConhecimento + 
+            wMediaEmpatia + 
+            wMediaSaudacao + 
+            wMediaResolucao 
+        ) / 5;
+
+        // Dara Captura
+        const dMediaClareza = Number(registro["Dara Cristina"]?.media_clareza ?? 0);
+        const dMediaConhecimento = Number(registro["Dara Cristina"]?.media_conhecimento ?? 0);
+        const dMediaEmpatia = Number(registro["Dara Cristina"]?.media_empatia ?? 0);
+        const dMediaSaudacao = Number(registro["Dara Cristina"]?.media_saudacao ?? 0);
+        const dMediaResolucao = Number(registro["Dara Cristina"]?.media_resolucao ?? 0);
+        
+        const dTotal = (
+            dMediaClareza + 
+            dMediaConhecimento + 
+            dMediaEmpatia +
+            dMediaSaudacao +
+            dMediaResolucao 
+        ) / 5;
+
+        Number(dTotal);
+
+        console.log(`Valor da média total Dara: ${dTotal}`);     
         
         // Capturando campos do Roberto
         const RMediaClareza = Number(registro["Roberto Santos"]?.media_clareza ?? 0);
@@ -71,6 +119,15 @@ async function carregarAnalises(){
         const BmediaEmpatia = Number(registro["Barbara Aparecyda"]?.media_empatia ?? 0).toFixed(2);
         const BmediaSaudacao = Number(registro["Barbara Aparecyda"]?.media_saudacao ?? 0).toFixed(2);
         const BmediaResolucao = Number(registro["Barbara Aparecyda"]?.media_resolucao ?? 0).toFixed(2);
+
+        // Inaiara Romero
+        document.getElementById("mediaClareza7").innerText = iMediaClareza.toFixed(2);
+        document.getElementById("mediaSaudacao7").innerText = iMediaSaudacao.toFixed(2);
+        document.getElementById("mediaConhecimento7").innerText = iMediaConhecimento.toFixed(2);
+        document.getElementById("mediaEmpatia7").innerText = iMediaEmpatia.toFixed(2);
+        document.getElementById("mediaResolucao7").innerText = iMediaResolucao.toFixed(2);
+        document.getElementById("totalInaiara").innerText = iTotal.toFixed(2);
+
 
         // Tranformando em Number
         const BNMediaClareza = Number(BMediaClareza);
@@ -120,8 +177,6 @@ async function carregarAnalises(){
             mMediaSaudacao
         ) / 5; 
 
-
-
         console.log(mMediaClareza, mMediaEmpatia, mMediaConhecimento, mMediaResolucao, mMediaSaudacao, mTotal);
 
         // Jessica Freitas captura
@@ -146,6 +201,20 @@ async function carregarAnalises(){
             JNmediaSaudacao + 
             JNmediaResolucao
         ) / 5;
+
+        const tMediaClareza = Number(registro["Thamires Surreição"]?.media_clareza ?? 0);
+        const tMediaConhecimento = Number(registro["Thamires Surreição"]?.media_conhecimento ?? 0);
+        const tMediaEmpatia = Number(registro["Thamires Surreição"]?.media_empatia ?? 0);
+        const tMediaResolucao = Number(registro["Thamires Surreição"]?.media_resolucao ?? 0);
+        const tMediaSaudacao = Number(registro["Thamires Surreição"]?.media_saudacao ?? 0);         
+
+        const tTotal = (
+            tMediaClareza +
+            tMediaConhecimento + 
+            tMediaEmpatia + 
+            tMediaResolucao + 
+            tMediaSaudacao
+        ) / 5;   
 
         // Valdeilson Captura da rotas
         const VMediaClareza = Number(registro["Valdeilson Neves"]?.media_clareza ?? 0).toFixed(2);
@@ -178,6 +247,31 @@ async function carregarAnalises(){
         ) / 5;
 
         const NVtotal = Vtotal.toFixed(2);
+
+        // Thamires Romero
+        document.getElementById("mediaClareza8").innerText = tMediaClareza.toFixed(2);
+        document.getElementById("mediaSaudacao8").innerText = tMediaSaudacao.toFixed(2);
+        document.getElementById("mediaConhecimento8").innerText = tMediaConhecimento.toFixed(2);
+        document.getElementById("mediaEmpatia8").innerText = tMediaEmpatia.toFixed(2);
+        document.getElementById("mediaResolucao8").innerText = tMediaResolucao.toFixed(2);
+        document.getElementById("totalThamires").innerText = tTotal.toFixed(2);
+
+        // Wellington 
+        document.getElementById("mediaClareza10").innerText = dMediaClareza;
+        document.getElementById("mediaSaudacao10").innerText = dMediaSaudacao;
+        document.getElementById("mediaConhecimento10").innerText = dMediaConhecimento;
+        document.getElementById("mediaEmpatia10").innerText = dMediaEmpatia;
+        document.getElementById("mediaResolucao10").innerText = dMediaResolucao;
+        document.getElementById("totalDara").innerText = dTotal.toFixed(2);
+
+        // Dara
+        document.getElementById("mediaClareza9").innerText = wMediaClareza.toFixed(2);
+        document.getElementById("mediaSaudacao9").innerText = wMediaSaudacao.toFixed(2);
+        document.getElementById("mediaConhecimento9").innerText = wMediaConhecimento.toFixed(2);
+        document.getElementById("mediaEmpatia9").innerText = wMediaEmpatia.toFixed(2);
+        document.getElementById("mediaResolucao9").innerText = wMediaResolucao.toFixed(2);
+        document.getElementById("totalWellington").innerText = wTotal.toFixed(2);
+
 
         // Roberto inserindo métricas
         document.getElementById("mediaClareza6").innerText = RMediaClareza.toFixed(2);
@@ -218,7 +312,7 @@ async function carregarAnalises(){
         document.getElementById("mediaEmpatia4").innerText = mMediaEmpatia;
         document.getElementById("mediaResolucao4").innerText = mMediaResolucao;
         document.getElementById("mediaEmpatia4").innerText = mMediaEmpatia;
-        document.getElementById("totalMatheus").innerText = mTotal;
+        document.getElementById("totalMatheus").innerText = mTotal.toFixed(2);
 
         // Bruna Quaresma inserindo métricas
         document.getElementById("mediaClareza5").innerText  = BrunaMediaClareza;
@@ -245,7 +339,6 @@ async function carregarAnalises(){
         document.getElementById("barraEmpatia6").style.width = `${RMediaEmpatia * 10}%`;
         document.getElementById("barraTotal6").style.width = `${Rtotal * 10}%`;
 
-        
         // Barbara atribuindo valor a barra 
         document.getElementById("barraSaudacao").style.width = `${saudacao * 10}%`;
         document.getElementById("barraClareza").style.width = `${clareza * 10}%`;
@@ -270,7 +363,6 @@ async function carregarAnalises(){
         document.getElementById("barraEmpatia3").style.width = `${JmediaEmpatia * 10}%`;
         document.getElementById("barraTotal3").style.width = `${Jtotal * 10}%`;
 
-
         // Matheus atribuindo valor a barra 
         document.getElementById("barraSaudacao4").style.width = `${mMediaSaudacao * 10}%`;
         document.getElementById("barraClareza4").style.width = `${mMediaClareza * 10}%`;
@@ -287,6 +379,40 @@ async function carregarAnalises(){
         document.getElementById("barraResolucao5").style.width = `${BrunaMediaResolucao * 10}%`;
         document.getElementById("barraEmpatia5").style.width = `${BrunaMediaEmpatia * 10}%`;
         document.getElementById("barraTotal5").style.width = `${BrunaTotal * 10}%`;
+
+        // Dara Barra 
+        document.getElementById("barraClareza10").style.width = `${dMediaClareza * 10}%`;
+        document.getElementById("barraSaudacao10").style.width = `${dMediaSaudacao * 10}%`;
+        document.getElementById("barraConhecimento10").style.width = `${dMediaConhecimento * 10}%`;
+        document.getElementById("barraResolucao10").style.width = `${dMediaResolucao * 10}%`;
+        document.getElementById("barraEmpatia10").style.width = `${dMediaEmpatia * 10}%`;
+        document.getElementById("barraTotal10").style.width = `${dTotal * 10}%`;
+
+        // Thamires
+        document.getElementById("barraClareza8").style.width = `${tMediaClareza * 10}%`;
+        document.getElementById("barraSaudacao8").style.width = `${tMediaSaudacao * 10}%`;
+        document.getElementById("barraConhecimento8").style.width = `${tMediaConhecimento * 10}%`;
+        document.getElementById("barraResolucao8").style.width = `${tMediaResolucao * 10}%`;
+        document.getElementById("barraEmpatia8").style.width = `${tMediaEmpatia * 10}%`;
+        document.getElementById("barraTotal8").style.width = `${tTotal * 10}%`;
+
+        // Wellington
+        document.getElementById("barraClareza9").style.width = `${wMediaClareza * 10}%`;
+        document.getElementById("barraSaudacao9").style.width = `${wMediaSaudacao * 10}%`;
+        document.getElementById("barraClareza9").style.width = `${wMediaClareza * 10}%`;
+        document.getElementById("barraConhecimento9").style.width = `${wMediaConhecimento * 10}%`;
+        document.getElementById("barraResolucao9").style.width = `${wMediaResolucao * 10}%`;
+        document.getElementById("barraEmpatia9").style.width = `${wMediaEmpatia * 10}%`;
+        document.getElementById("barraTotal9").style.width = `${wTotal * 10}%`;
+
+        // Inaiara
+        document.getElementById("barraClareza7").style.width = `${iMediaClareza * 10}%`;
+        document.getElementById("barraSaudacao7").style.width = `${iMediaSaudacao * 10}%`;
+        document.getElementById("barraClareza7").style.width = `${iMediaClareza * 10}%`;
+        document.getElementById("barraConhecimento7").style.width = `${iMediaConhecimento * 10}%`;
+        document.getElementById("barraResolucao7").style.width = `${iMediaResolucao * 10}%`;
+        document.getElementById("barraEmpatia7").style.width = `${iMediaEmpatia * 10}%`;
+        document.getElementById("barraTotal7").style.width = `${iTotal * 10}%`;
 
         // Construção das notas animadas
         if(ctx) {
@@ -348,13 +474,13 @@ async function carregarAnalises(){
         console.log("Lista média:", JSON.stringify(listaMedias, null, 2));
 
         // Limpa as seis posições
-        for (let indice = 1; indice <= 6; indice++) {
+        for (let indice = 1; indice <= 11; indice++) {
             document.getElementById(`nome${indice}`).innerText = "";
             document.getElementById(`pontuacao${indice}`).innerText = "";
         }
 
         // Preenche com os resultados recebidos
-        for (let chave = 0; chave < Math.min(listaMedias.length, 6); chave++) {
+        for (let chave = 0; chave < Math.min(listaMedias.length, 11); chave++) {
             const indice = chave + 1;
             document.getElementById(`nome${indice}`).innerText = listaMedias[chave].nome;
             document.getElementById(`pontuacao${indice}`).innerText =
@@ -363,7 +489,7 @@ async function carregarAnalises(){
 
 
         // Imprimindo cada colaborador na tela, no ranking selecinado.
-        for(let chave = 0; chave < Math.min(listaMedias.length, 6); chave ++) {
+        for(let chave = 0; chave < Math.min(listaMedias.length, 11); chave ++) {
             const indice = chave + 1;
 
             console.log(listaMedias[chave].media_total);

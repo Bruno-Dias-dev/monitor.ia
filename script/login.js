@@ -1,5 +1,18 @@
 ﻿console.log("JS carregou");
 
+const inputSenha = document.getElementById("senha");
+const botao = document.getElementById("alternarSenha");
+
+botao.addEventListener("click", () => {
+    const estaOculta = inputSenha.type === "password";
+    inputSenha.type = estaOculta ? "text" : "password";
+    botao.innerHTML = estaOculta
+        ? '<i class="bi bi-eye-slash"></i>'
+        : '<i class="bi bi-eye"></i>';
+    botao.setAttribute("aria-label", estaOculta ? "Ocultar senha" : "Mostrar senha");
+    botao.setAttribute("aria-pressed", String(estaOculta));
+});
+
 document.getElementById("loginForm").addEventListener("submit", async function(e){
     e.preventDefault();
 
@@ -27,7 +40,7 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
             window.location.href = "dashboard.html";
         } else {
             document.getElementById("mensagemErro").innerHTML = 
-            `<div class="alert alert-danger mt-3" role="alert">
+            `<div class="alert alert-danger error mt-3" role="alert">
                 Usuário ou senha incorretos. Por favor, tente novamente!
             </div>`;
 
@@ -39,8 +52,9 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
     } catch (error) {
         console.error(error);
         document.getElementById("mensagemErro").innerHTML = 
-            `<div class="alert alert-danger mt-3" role="alert">
+            `<div class="alert alert-danger error mt-3" role="alert">
                 Erro na conexão com o servidor. Tente novamente mais tarde.
             </div>`;
     }
 });
+
