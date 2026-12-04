@@ -6,7 +6,7 @@ async function carregarAnalises(){
         return
     }
 
-    const response = await fetch("http://127.0.0.1:5001/api/classificacao", {
+    const response = await fetch("/api/classificacao", {
         method: "GET",
         headers: {
             "Authorization": `Bearer ${token}`
@@ -100,8 +100,8 @@ async function carregarAnalises(){
             iMediaSaudacao
         ) / 5;
 
-        console.log("Thamires abaixo")
-        console.log(tTotal, tMediaClareza, tMediaConhecimento, tMediaEmpatia, tMediaResolucao, tMediaSaudacao)
+        console.log("Thamires abaixo");
+        console.log(tTotal, tMediaClareza, tMediaConhecimento, tMediaEmpatia, tMediaResolucao, tMediaSaudacao);
 
         // Dara Captura
         const dMediaClareza = Number(registro["Dara Cristina"]?.media_clareza ?? 0);
@@ -522,7 +522,7 @@ botao.addEventListener("click", async function(e) {
 
     console.log(dataFinal, dataInicial)
     
-    const response = await fetch(`http://127.0.0.1:5001/api/classificacao?data_inicial=${dataInicial}&data_final=${dataFinal}`, {
+    const response = await fetch(`/api/classificacao?data_inicial=${dataInicial}&data_final=${dataFinal}`, {
         method:"GET",
         headers: {
             "Authorization": `Bearer ${token}`
