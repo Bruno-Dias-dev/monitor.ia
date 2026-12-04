@@ -15,7 +15,7 @@ async function carregarAnalises(){
     const [ano, mes] = dataMensal.split("-").map(Number);
     const proximoMes = new Date(ano, mes, 1);
     const dataFinal = `${proximoMes.getFullYear()}-${String(proximoMes.getMonth() + 1).padStart(2, "0")}-01`;
-    const response = await fetch(`/api/classificacao?data_inicial=${dataMensal}-01&data_final=${dataFinal}`, {
+    const response = await fetch(`http://127.0.0.1:5001/api/classificacao?data_inicial=${dataMensal}-01&data_final=${dataFinal}`, {
         method: "GET",
         headers: {
             "Authorization": `Bearer ${token}`
@@ -49,12 +49,26 @@ async function carregarAnalises(){
         );
         console.log(dados);
 
+        const gMediaClareza = Number(registro["Gisele Luzmar"]?.media_clareza ?? 0);
+        const gMediaConhecimento = Number(registro["Gisele Luzmar"]?.media_conhecimento ?? 0);
+        const gMediaEmpatia = Number(registro["Gisele Luzmar"]?.media_empatia ?? 0);
+        const gMediaResolucao = Number(registro["Gisele Luzmar"]?.media_resolucao ?? 0);
+        const gMediaSaudacao = Number(registro["Gisele Luzmar"]?.media_saudacao ?? 0);
+        
         // Inaiara
         const iMediaClareza = Number(registro["Inaiara Romero Paz"]?.media_clareza ?? 0);
         const iMediaConhecimento = Number(registro["Inaiara Romero Paz"]?.media_conhecimento ?? 0);
-        const iMediaEmpatia = Number(registro["Inaiara Romero Paz"]?.media_conhecimento ?? 0);
+        const iMediaEmpatia = Number(registro["Inaiara Romero Paz"]?.media_empatia ?? 0);
         const iMediaResolucao = Number(registro["Inaiara Romero Paz"]?.media_resolucao ?? 0);
         const iMediaSaudacao = Number(registro["Inaiara Romero Paz"]?.media_saudacao ?? 0); 
+
+        const gTotal = (
+            gMediaClareza +
+            gMediaEmpatia + 
+            gMediaConhecimento + 
+            gMediaResolucao +
+            gMediaSaudacao 
+        ) / 5;
 
         const iTotal = (
             iMediaClareza + 
@@ -95,7 +109,7 @@ async function carregarAnalises(){
 
         Number(dTotal);
 
-        console.log(`Valor da média total Dara: ${dTotal}`);     
+        console.log(`Valor da média total Dara: ${gTotal}`);     
         
         // Capturando campos do Roberto
         const RMediaClareza = Number(registro["Roberto Santos"]?.media_clareza ?? 0);
@@ -248,6 +262,17 @@ async function carregarAnalises(){
 
         const NVtotal = Vtotal.toFixed(2);
 
+        
+
+
+        // Thamires Romero
+        document.getElementById("mediaClareza11").innerText = gMediaClareza.toFixed(2);
+        document.getElementById("mediaSaudacao11").innerText = gMediaSaudacao.toFixed(2);
+        document.getElementById("mediaConhecimento11").innerText = gMediaConhecimento.toFixed(2);
+        document.getElementById("mediaEmpatia11").innerText = gMediaEmpatia.toFixed(2);
+        document.getElementById("mediaResolucao11").innerText = gMediaResolucao.toFixed(2);
+        document.getElementById("totalGisele").innerText = gTotal.toFixed(2);
+
         // Thamires Romero
         document.getElementById("mediaClareza8").innerText = tMediaClareza.toFixed(2);
         document.getElementById("mediaSaudacao8").innerText = tMediaSaudacao.toFixed(2);
@@ -318,7 +343,7 @@ async function carregarAnalises(){
         document.getElementById("mediaClareza5").innerText  = BrunaMediaClareza;
         document.getElementById("mediaSaudacao5").innerText = BrunaMediaSaudacao;
         document.getElementById("mediaConhecimento5").innerText = BrunaMediaConhecimento;
-        document.getElementById("mediaEmpatia5").innerText = BrunaMediaResolucao;
+        document.getElementById("mediaEmpatia5").innerText = BrunaMediaEmpatia;
         document.getElementById("mediaResolucao5").innerText = BrunaMediaResolucao;
         document.getElementById("totalBruna").innerText = BrunaTotal.toFixed(2);
         
@@ -414,6 +439,15 @@ async function carregarAnalises(){
         document.getElementById("barraEmpatia7").style.width = `${iMediaEmpatia * 10}%`;
         document.getElementById("barraTotal7").style.width = `${iTotal * 10}%`;
 
+
+        // Gisele Barra 
+        document.getElementById("barraClareza11").style.width = `${gMediaClareza * 10}%`;
+        document.getElementById("barraSaudacao11").style.width = `${gMediaSaudacao * 10}%`;
+        document.getElementById("barraConhecimento11").style.width = `${gMediaConhecimento * 10}%`;
+        document.getElementById("barraResolucao11").style.width = `${gMediaResolucao * 10}%`;
+        document.getElementById("barraEmpatia11").style.width = `${gMediaEmpatia * 10}%`;
+        document.getElementById("barraTotal11").style.width = `${gTotal * 10}%`;
+        
         // Construção das notas animadas
         if(ctx) {
             new Chart(ctx, {
@@ -530,7 +564,7 @@ botaoMensal.addEventListener("click", async function (e) {
         return
     };
 
-    const response = await fetch(`/api/classificacao?data_inicial=${dataMensal}-01&data_final=${dataFinal}`, {
+    const response = await fetch(`http://127.0.0.1:5001/api/classificacao?data_inicial=${dataMensal}-01&data_final=${dataFinal}`, {
         method: "GET",
         headers: {
             "Content-Type": "application/json",
@@ -548,7 +582,7 @@ botaoMensal.addEventListener("click", async function (e) {
 
     const dados = await response.json();
 
-    novoRankingNome = document.getElementById("Total1");
+    const novoRankingNome = document.getElementById("Total1");
     novoRankingNome.textContent = `Ranking do mês | ${nomeMes}`;
 
 

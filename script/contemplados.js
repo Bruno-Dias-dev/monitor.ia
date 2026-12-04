@@ -6,7 +6,7 @@ async function carregarAnalises(){
         return
     }
 
-    const response = await fetch("/api/classificacao", {
+    const response = await fetch("http://127.0.0.1:5001/api/classificacao", {
         method: "GET",
         headers: {
             "Authorization": `Bearer ${token}`
@@ -40,7 +40,21 @@ async function carregarAnalises(){
         );
         console.log(dados);
 
-           // Capturando campos do Roberto
+        const gMediaClareza = Number(registro["Gisele Luzmar"]?.media_clareza ?? 0);
+        const gMediaConhecimento = Number(registro["Gisele Luzmar"]?.media_conhecimento ?? 0);
+        const gMediaEmpatia = Number(registro["Gisele Luzmar"]?.media_empatia ?? 0);
+        const gMediaSaudacao = Number(registro["Gisele Luzmar"]?.media_saudacao ?? 0);
+        const gMediaResolucao = Number(registro["Gisele Luzmar"]?.media_resolucao ?? 0);
+
+        const gTotal = (
+            gMediaClareza + 
+            gMediaConhecimento + 
+            gMediaEmpatia + 
+            gMediaSaudacao + 
+            gMediaResolucao 
+        ) / 5;
+
+        // Capturando campos do Roberto
         const wMediaClareza = Number(registro["WELLINGTON ALVES"]?.media_clareza ?? 0);
         const wMediaConhecimento = Number(registro["WELLINGTON ALVES"]?.media_conhecimento ?? 0);
         const wMediaEmpatia = Number(registro["WELLINGTON ALVES"]?.media_empatia ?? 0);
@@ -56,15 +70,15 @@ async function carregarAnalises(){
 
         const iMediaClareza = Number(registro["Inaiara Romero Paz"]?.media_clareza ?? 0);
         const iMediaConhecimento = Number(registro["Inaiara Romero Paz"]?.media_conhecimento ?? 0);
-        const iMediaEmpatia = Number(registro["Inaiara Romero Paz"]?.media_conhecimento ?? 0);
+        const iMediaEmpatia = Number(registro["Inaiara Romero Paz"]?.media_empatia?? 0);
         const iMediaResolucao = Number(registro["Inaiara Romero Paz"]?.media_resolucao ?? 0);
         const iMediaSaudacao = Number(registro["Inaiara Romero Paz"]?.media_saudacao ?? 0); 
 
         const tMediaClareza = Number(registro["Thamires Surreição"]?.media_clareza ?? 0);
         const tMediaConhecimento = Number(registro["Thamires Surreição"]?.media_conhecimento ?? 0);
-        const tMediaEmpatia = Number(registro["Thamires Surreição"]?.media_conhecimento ?? 0);
+        const tMediaEmpatia = Number(registro["Thamires Surreição"]?.media_empatia ?? 0);
         const tMediaResolucao = Number(registro["Thamires Surreição"]?.media_resolucao ?? 0);
-        const tMediaSaudacao = Number(registro["IThamires Surreição"]?.media_saudacao ?? 0); 
+        const tMediaSaudacao = Number(registro["Thamires Surreição"]?.media_saudacao ?? 0); 
 
         const wTotal = (
             wMediaClareza + 
@@ -185,7 +199,7 @@ async function carregarAnalises(){
         const JmediaEmpatia = Number(registro["Jessica Freitas"]?.media_empatia ?? 0).toFixed(2);
         const JmediaSaudacao = Number(registro["Jessica Freitas"]?.media_saudacao ?? 0).toFixed(2);
         const JmediaResolucao = Number(registro["Jessica Freitas"]?.media_resolucao ?? 0).toFixed(2);
-        const Jnome = registro["Jessica Freitas"].contemplado;
+        const Jnome = registro["Jessica Freitas"]?.contemplado ?? 0;
 
         //Transformando em Number Jessica
         const JNMediaClareza = Number(JMediaClareza);
@@ -233,6 +247,13 @@ async function carregarAnalises(){
         ) / 5;
 
         const NVtotal = Vtotal.toFixed(2);
+
+        document.getElementById("mediaClareza11").innerText = gMediaClareza;
+        document.getElementById("mediaSaudacao11").innerText = gMediaSaudacao;
+        document.getElementById("mediaConhecimento11").innerText = gMediaConhecimento;
+        document.getElementById("mediaEmpatia11").innerText = gMediaEmpatia;
+        document.getElementById("mediaResolucao11").innerText = gMediaResolucao;
+        document.getElementById("totalGisele").innerText = gTotal.toFixed(2);
 
 
         // Wellington 
@@ -300,7 +321,6 @@ async function carregarAnalises(){
         document.getElementById("media_empatia3").innerText = JmediaEmpatia;
         document.getElementById("mediaResolucao3").innerText = JmediaResolucao;
         document.getElementById("totalJessica").innerText = Jtotal.toFixed(2);
-1
         // Matheus inserindo métricas
         document.getElementById("mediaClareza4").innerText = NmMediaClareza;
         document.getElementById("mediaSaudacao4").innerText = mMediaSaudacao;
@@ -314,7 +334,7 @@ async function carregarAnalises(){
         document.getElementById("mediaClareza5").innerText  = BrunaMediaClareza;
         document.getElementById("mediaSaudacao5").innerText = BrunaMediaSaudacao;
         document.getElementById("mediaConhecimento5").innerText = BrunaMediaConhecimento;
-        document.getElementById("mediaEmpatia5").innerText = BrunaMediaResolucao;
+        document.getElementById("mediaEmpatia5").innerText = BrunaMediaEmpatia;
         document.getElementById("mediaResolucao5").innerText = BrunaMediaResolucao;
         document.getElementById("totalBruna").innerText = BrunaTotal.toFixed(2);
         
@@ -413,6 +433,14 @@ async function carregarAnalises(){
         document.getElementById("barraResolucao10").style.width = `${dMediaResolucao * 10}%`;
         document.getElementById("barraEmpatia10").style.width = `${dMediaEmpatia * 10}%`;
         document.getElementById("barraTotal10").style.width = `${dTotal * 10}%`;
+
+        // Gisele Barra 
+        document.getElementById("barraClareza11").style.width = `${gMediaClareza * 10}%`;
+        document.getElementById("barraSaudacao11").style.width = `${gMediaSaudacao * 10}%`;
+        document.getElementById("barraConhecimento11").style.width = `${gMediaConhecimento * 10}%`;
+        document.getElementById("barraResolucao11").style.width = `${gMediaResolucao * 10}%`;
+        document.getElementById("barraEmpatia11").style.width = `${gMediaEmpatia * 10}%`;
+        document.getElementById("barraTotal11").style.width = `${gTotal * 10}%`;
 
         if(ctx) {
             new Chart(ctx, {
@@ -522,7 +550,7 @@ botao.addEventListener("click", async function(e) {
 
     console.log(dataFinal, dataInicial)
     
-    const response = await fetch(`/api/classificacao?data_inicial=${dataInicial}&data_final=${dataFinal}`, {
+    const response = await fetch(`http://127.0.0.1:5001/api/classificacao?data_inicial=${dataInicial}&data_final=${dataFinal}`, {
         method:"GET",
         headers: {
             "Authorization": `Bearer ${token}`
