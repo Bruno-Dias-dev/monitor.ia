@@ -216,12 +216,14 @@ async function carregarAnalises(){
             JNmediaResolucao
         ) / 5;
 
-        // Valdeilson Captura da rotas
+        /* 
+        Valdeilson Captura da rotas
         const VMediaClareza = Number(registro["Valdeilson Neves"]?.media_clareza ?? 0).toFixed(2);
         const VmediaConhecimento = Number(registro["Valdeilson Neves"]?.media_conhecimento ?? 0).toFixed(2);
         const VmediaEmpatia = Number(registro["Valdeilson Neves"]?.media_empatia ?? 0).toFixed(2);
         const VmediaSaudacao = Number(registro["Valdeilson Neves"]?.media_saudacao ?? 0).toFixed(2);
         const VmediaResolucao = Number(registro["Valdeilson Neves"]?.media_resolucao ?? 0).toFixed(2);
+        */ 
 
         const NmMediaClareza = Number(mMediaClareza);
         Number(mMediaConhecimento);
@@ -230,14 +232,16 @@ async function carregarAnalises(){
         Number(mMediaSaudacao);
         Number(mTotal);
 
-        // Tranformando em Number
+        /*
+        Tranformando em Number
         const VNMediaClareza = Number(VMediaClareza);
         const VNmediaConhecimento = Number(VmediaConhecimento);
         const VNmediaEmpatia = Number(VmediaEmpatia);
         const VNmediaSaudacao = Number(VmediaSaudacao);
         const VNmediaResolucao = Number(VmediaResolucao);
+        */
 
-        // Calculo do total Valdeilson
+        /* Calculo do total Valdeilson
         const Vtotal = (
             VNMediaClareza +
             VNmediaConhecimento +
@@ -245,8 +249,9 @@ async function carregarAnalises(){
             VNmediaSaudacao +
             VNmediaResolucao
         ) / 5;
+        */
 
-        const NVtotal = Vtotal.toFixed(2);
+        /*const NVtotal = Vtotal.toFixed(2); */
 
         document.getElementById("mediaClareza11").innerText = gMediaClareza;
         document.getElementById("mediaSaudacao11").innerText = gMediaSaudacao;
@@ -306,13 +311,14 @@ async function carregarAnalises(){
         document.getElementById("mediaResolucao").innerText = BmediaResolucao;
         document.getElementById("totalBarbara").innerText = BtotalFormatado;
 
-        // Valdeilson inserindo métricas
+        /* Valdeilson inserindo métricas
         document.getElementById("mediaClareza2").innerText = VMediaClareza;
         document.getElementById("mediaSaudacao2").innerText = VmediaSaudacao;
         document.getElementById("mediaConhecimento2").innerText =  VmediaConhecimento;
         document.getElementById("media_empatia2").innerText = VmediaEmpatia;
         document.getElementById("mediaResolucao2").innerText = VmediaResolucao;
         document.getElementById("totalValdeilson").innerText = NVtotal;
+        */
 
         // Jessica inserindo métricas
         document.getElementById("mediaClareza3").innerText = JMediaClareza;
@@ -393,13 +399,14 @@ async function carregarAnalises(){
         document.getElementById("barraEmpatia").style.width = `${empatia * 10}%`;
         document.getElementById("barraTotal").style.width = `${Btotal * 10}%`;
 
-        // Valdeilson Barra
+        /* Valdeilson Barra
         document.getElementById("barraSaudacao2").style.width = `${VmediaSaudacao * 10}%`;
         document.getElementById("barraClareza2").style.width = `${VMediaClareza * 10}%`;
         document.getElementById("barraConhecimento2").style.width = `${VmediaConhecimento * 10}%`;
         document.getElementById("barraResolucao2").style.width = `${VmediaResolucao * 10}%`;
         document.getElementById("barraEmpatia2").style.width = `${VmediaEmpatia * 10}%`;
         document.getElementById("barraTotal2").style.width = `${NVtotal * 10}%`;
+        */
 
         // Jessica Barra
         document.getElementById("barraSaudacao3").style.width = `${JmediaSaudacao * 10}%`;
